@@ -1,0 +1,1 @@
+ALTER TABLE `engagements` ADD `report_content` text DEFAULT '[]' NOT NULL;

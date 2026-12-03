@@ -1,0 +1,13 @@
+{
+  "title": "FortHash sample audit report",
+  "pageCount": 24,
+  "pdf": "/reports/forthash-sample-audit-report.pdf",
+  "cover": "/reports/forthash-sample-audit-report-cover.png",
+  "coverWidth": 1132,
+  "coverHeight": 1600,
+  "sha256": "706190fbd972fddb43bddebd857fef0f1f7741a4f8d07e264fb89fa28a713304",
+  "sample": true,
+  "sampleMark": "diagonal-watermark",
+  "palette": "ice-slate-coral",
+  "renderer": "FortHash Audit Workspace standard template"
+}

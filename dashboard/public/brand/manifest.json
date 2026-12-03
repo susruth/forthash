@@ -1,0 +1,22 @@
+{
+  "brand": "FortHash",
+  "version": "0.9",
+  "assets": {
+    "Logo/FH_Cipher_Bone.svg": "e4057f08c72d32ab5f02b2901b5ecdb037f809d64a1c001cfd312c1f37e4a451",
+    "Logo/FH_Cipher_Obsidian.svg": "bf56b4846c4f570533858367106f0a0c0b8a56d90088d7d638f22cf263b96de5",
+    "Logo/FH_Cipher_Signal.svg": "20d375a0aa52c89f321d5fcf24e404828bef11ab646ef9f1e5a5f9326c5d9933",
+    "Logo/Horizontal_Bone.svg": "4c2ebf2a44ee2e03b5695fe13885a26d8ea13aef0737e066acd9525b47309a07",
+    "Logo/Horizontal_Obsidian.svg": "1998c2f82088759fe194b2e6cc03bb81defbb7ebfb82b7769b0af75c53d0dd06",
+    "Logo/Wordmark_Bone.svg": "6229f45aa4b30d43c789c398139f49f3f1e67c3b30fbd670d4cf3493df8c20e8",
+    "Fonts/DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+    "Fonts/DejaVuSans-Bold.ttf": "5c1247acef7f2b8522a31742c76d6adcb5569bacc0be7ceaa4dc39dd252ce895",
+    "Fonts/DejaVuSansMono.ttf": "c805f9436dbc268644c1d9584f01a601a653e028e08fd74b9b949f6cf8304d88",
+    "Fonts/LICENSE.txt": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+    "Tokens/forthash.css": "56c6c6b227c5c9c41202d8d425432a81738f9048e9baa60e52f509ed3be5d889",
+    "Tokens/forthash.tokens.json": "979ac2082a81deee56eb4fa575146a5234aa75768f27bf91930fd3ff70d9d728",
+    "Digital/favicon.svg": "a1549ba3583e1dbe6155f5babdbead23631dbb0079859d1cb5d9a85d2d1fd740",
+    "Digital/favicon.ico": "10b0c412144ca0e5bc63824e2c22c57d41b7c1f5ff8fdbef3b9a9538dd9bc2b5",
+    "Digital/favicon-32.png": "76fecd83d0a604404f6323fcdc697334857bd077ae6a61b5146cc00184cbeed8",
+    "Digital/favicon-16.png": "bbfb62b114cdf297bf88bdbb360cd8330592a9a6eda1a629efcc2f4627e8814f"
+  }
+}

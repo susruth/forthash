@@ -1,0 +1,6 @@
+Noir syntax highlighting grammar
+Source: noir-lang/vscode-noir, release v0.0.21
+https://github.com/noir-lang/vscode-noir
+Licensed under the Apache License, Version 2.0.
+The original grammar is unmodified. FortHash adds Shiki registration metadata.
+The license is provided in noir-LICENSE.txt.

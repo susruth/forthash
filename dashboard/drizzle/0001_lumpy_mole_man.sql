@@ -1,0 +1,1 @@
+ALTER TABLE `findings` ADD `code_snippets` text DEFAULT '[]' NOT NULL;

@@ -1,0 +1,15 @@
+:root {
+  --fh-obsidian: #0B0D0E;
+  --fh-bone: #F2F0EA;
+  --fh-graphite: #777C7E;
+  --fh-signal: #B7F34A;
+  --fh-mutedInk: #4C5254;
+  --fh-ruleLight: #D6D6CF;
+  --fh-font-sans: "DejaVu Sans", sans-serif;
+  --fh-font-mono: "DejaVu Sans Mono", monospace;
+  --fh-space: 8px;
+  --fh-radius: 0;
+  --fh-motion: 240ms;
+  --fh-easing: cubic-bezier(0.2,0,0,1);
+}
+@media (prefers-reduced-motion: reduce) { .fh-motion { animation: none; transition: none; } }

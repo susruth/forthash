@@ -1,0 +1,1 @@
+ALTER TABLE `findings` ADD `category` text DEFAULT 'General' NOT NULL;

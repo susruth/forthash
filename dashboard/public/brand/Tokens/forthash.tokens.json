@@ -1,0 +1,58 @@
+{
+  "version": "0.9",
+  "color": {
+    "obsidian": "#0B0D0E",
+    "bone": "#F2F0EA",
+    "graphite": "#777C7E",
+    "signal": "#B7F34A",
+    "mutedInk": "#4C5254",
+    "ruleLight": "#D6D6CF"
+  },
+  "spacing": [
+    8,
+    16,
+    24,
+    32,
+    48,
+    64,
+    80,
+    96
+  ],
+  "typography": {
+    "sans": "DejaVu Sans",
+    "mono": "DejaVu Sans Mono",
+    "display": {
+      "size": 64,
+      "lineHeight": 70
+    },
+    "heading": {
+      "size": 40,
+      "lineHeight": 46
+    },
+    "section": {
+      "size": 28,
+      "lineHeight": 34
+    },
+    "body": {
+      "size": 18,
+      "lineHeight": 27
+    },
+    "meta": {
+      "size": 12,
+      "lineHeight": 18
+    }
+  },
+  "motion": {
+    "short": 160,
+    "standard": 240,
+    "brandSequence": 640,
+    "easing": "cubic-bezier(0.2,0,0,1)"
+  },
+  "radius": 0,
+  "logo": {
+    "grid": 8,
+    "stem": 2,
+    "clearspace": 2,
+    "lockupGap": 3
+  }
+}

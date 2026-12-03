@@ -1,0 +1,43 @@
+# Dependencies and generated application output
+node_modules/
+dist/
+.next/
+.vinext/
+out/
+coverage/
+*.tsbuildinfo
+
+# Local runtime state, database files, and credentials
+.sites-runtime/
+.wrangler/
+.vercel/
+.agents/
+.codex/
+.env
+.env.*
+!.env.example
+!.env.sample
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db
+*.db-*
+
+# Local report experiments, generated artwork, and review screenshots
+/tmp/
+/output/
+/archive/
+/*.png
+/*.jpg
+/*.jpeg
+
+# Editor and operating-system files
+.DS_Store
+*.log
+*.swp
+.idea/
+.vscode/
