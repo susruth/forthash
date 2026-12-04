@@ -1,15 +1,27 @@
+/* FortHash v3 — "Cobalt" tokens */
 :root {
-  --fh-obsidian: #0B0D0E;
-  --fh-bone: #F2F0EA;
-  --fh-graphite: #777C7E;
-  --fh-signal: #B7F34A;
-  --fh-mutedInk: #4C5254;
-  --fh-ruleLight: #D6D6CF;
-  --fh-font-sans: "DejaVu Sans", sans-serif;
-  --fh-font-mono: "DejaVu Sans Mono", monospace;
+  --fh-cobalt: #2335D8;     /* primary: fields, type, marks */
+  --fh-midnight: #10135F;   /* deep fields, dark mode ground */
+  --fh-paper: #F6F4EE;      /* default ground */
+  --fh-frost: #E4E8FA;      /* tinted panels */
+  --fh-periwinkle: #8F9CEF; /* halftone tint, hover, rules on dark */
+  --fh-night: #02030F;     /* sky gradient black */
+  --fh-ink: #0A0B2E;        /* body text on light */
+  --fh-mist: #5F648F;       /* secondary text on light */
+  --fh-parchment: #F1E6CC;  /* warm accent, used sparingly */
+  --fh-rule: #CBD0EE;
+  --fh-font-display: "Instrument Serif", "Times New Roman", serif;
+  --fh-font-sans: "Instrument Sans", system-ui, sans-serif;
+  --fh-font-mono: "JetBrains Mono", ui-monospace, monospace;
   --fh-space: 8px;
   --fh-radius: 0;
-  --fh-motion: 240ms;
+  --fh-motion: 360ms;
   --fh-easing: cubic-bezier(0.2,0,0,1);
 }
 @media (prefers-reduced-motion: reduce) { .fh-motion { animation: none; transition: none; } }
+
+/* Dither defaults (read by hash-dither.js via data-* attributes; change glyph here for docs, in markup for behaviour) */
+:root { --fh-glyph: "hash"; --fh-dither-cell: 10; }
+
+/* Sky gradient: static fallback for no-JS / low-power. The live version is Imagery/hash-sky.js */
+:root { --fh-sky: linear-gradient(to top, #F6F4EE 0%, #E3E8FD 10%, #A9B9F9 20%, #6B84F4 29%, #2335D8 38%, #141C85 50%, #0E1459 60%, #080B33 72%, #02030F 88%); }

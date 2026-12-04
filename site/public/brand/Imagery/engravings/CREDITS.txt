@@ -1,0 +1,7 @@
+Giovanni Battista Piranesi (1720-1778), Vedute di Roma, etchings. Public domain / CC0.
+pantheon   - Veduta del Pantheon d'Agrippa, Statens Museum for Kunst (KKSgb9860-60), via Wikimedia Commons
+colosseum  - Veduta dell'Anfiteatro Flavio, Statens Museum for Kunst (KKSgb9860-57), via Wikimedia Commons
+jove       - Veduta del Tempio di Giove Tonante, The Metropolitan Museum of Art (DP68902, CC0), via Wikimedia Commons
+portunus   - Veduta del Tempio di Cibele (Views of Rome), via Wikimedia Commons (public domain)
+Files here are cropped, tone-mapped derivatives (-cobalt: cobalt ink on paper, -gray: greyscale for dithering).
+These are PLACEHOLDERS/direction: swap for licensed or commissioned art before launch if you need exclusivity.

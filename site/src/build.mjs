@@ -2,6 +2,8 @@ import { mkdir, readFile, writeFile, copyFile, cp } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { services, guides, process as stages } from './content.mjs';
+import { renderHome } from './v3/home.mjs';
+import { renderInner } from './v3/pages.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
@@ -139,7 +141,7 @@ const pages = [
 for (const [path,title,description,body,cls] of pages) {
   const folder = resolve(dist, `.${path}`);
   await mkdir(folder, {recursive:true});
-  await writeFile(resolve(folder, 'index.html'),layout(path,title,description,body,cls));
+  await writeFile(resolve(folder, 'index.html'),path === '/' ? renderHome({origin,services,guides,process:stages,socialProfiles,sampleReport}) : renderInner({path,title,description,origin,services,guides,stages,socialProfiles,sampleReport}));
 }
 await cp(resolve(root,'public'),dist,{recursive:true});
 // Fit the visible letters to the container while preserving the brand-pack paths.
@@ -150,6 +152,9 @@ await copyFile(resolve(root,'src/layout-grid.css'),resolve(dist,'layout-grid.css
 await copyFile(resolve(root,'src/theme.css'),resolve(dist,'theme.css'));
 await copyFile(resolve(root,'src/editorial.css'),resolve(dist,'editorial.css'));
 await copyFile(resolve(root,'src/app.js'),resolve(dist,'app.js'));
+await copyFile(resolve(root,'src/v3/v3.css'),resolve(dist,'v3.css'));
+await copyFile(resolve(root,'src/v3/v3.js'),resolve(dist,'v3.js'));
+await copyFile(resolve(root,'src/v3/transition.js'),resolve(dist,'transition.js'));
 await writeFile(resolve(dist,'example-assessment.txt'),`FORTHASH / FH-SAMPLE-001\nILLUSTRATIVE ASSESSMENT — FICTIONAL CODE AND FINDINGS\n\nSCOPE\nGuardian assignment in a fictional vault.\n\nFH-001: Unrestricted guardian updates\nIllustrative severity: High\nThe example setter accepts a new guardian without authorization. An unprivileged account can assign itself the pause role.\n\nREMEDIATION PLAN\nRestrict assignment to an administrator role. Test authorized updates and unauthorized reverts. Review role administration and revocation.\n\nThis example demonstrates assessment structure and a verification plan. It is not a report on a deployed protocol.\nReference: https://docs.openzeppelin.com/contracts/5.x/access-control\n`);
 await writeFile(resolve(dist,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(([path])=>`<url><loc>${origin}${path}</loc></url>`).join('')}</urlset>`);
 await writeFile(resolve(dist,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);

@@ -1,58 +1,56 @@
 {
-  "version": "0.9",
+  "brand": "FortHash",
+  "version": "3.0-draft",
+  "theme": "Cobalt",
   "color": {
-    "obsidian": "#0B0D0E",
-    "bone": "#F2F0EA",
-    "graphite": "#777C7E",
-    "signal": "#B7F34A",
-    "mutedInk": "#4C5254",
-    "ruleLight": "#D6D6CF"
+    "cobalt": "#2335D8",
+    "midnight": "#10135F",
+    "paper": "#F6F4EE",
+    "frost": "#E4E8FA",
+    "periwinkle": "#8F9CEF",
+    "ink": "#0A0B2E",
+    "mist": "#5F648F",
+    "parchment": "#F1E6CC",
+    "rule": "#CBD0EE",
+    "night": "#02030F"
   },
-  "spacing": [
-    8,
-    16,
-    24,
-    32,
-    48,
-    64,
-    80,
-    96
-  ],
-  "typography": {
-    "sans": "DejaVu Sans",
-    "mono": "DejaVu Sans Mono",
-    "display": {
-      "size": 64,
-      "lineHeight": 70
-    },
-    "heading": {
-      "size": 40,
-      "lineHeight": 46
-    },
-    "section": {
-      "size": 28,
-      "lineHeight": 34
-    },
-    "body": {
-      "size": 18,
-      "lineHeight": 27
-    },
-    "meta": {
-      "size": 12,
-      "lineHeight": 18
-    }
+  "font": {
+    "display": "Instrument Serif",
+    "sans": "Instrument Sans",
+    "mono": "JetBrains Mono"
   },
+  "space": 8,
+  "radius": 0,
   "motion": {
-    "short": 160,
-    "standard": 240,
-    "brandSequence": 640,
+    "duration": "360ms",
     "easing": "cubic-bezier(0.2,0,0,1)"
   },
-  "radius": 0,
-  "logo": {
-    "grid": 8,
-    "stem": 2,
-    "clearspace": 2,
-    "lockupGap": 3
+  "dither": {
+    "glyph": "hash",
+    "glyphs": [
+      "hash",
+      "dots",
+      "squares",
+      "plus",
+      "cross",
+      "custom:<chars light\u2192dark>"
+    ],
+    "cell": 10,
+    "algorithm": "ordered-bayer-4x4",
+    "ink": "cobalt",
+    "module": "/brand/Imagery/hash-dither.js"
+  },
+  "sky": {
+    "module": "/brand/Imagery/hash-sky.js",
+    "duration": 1.85,
+    "easing": "measured keyframes (slow start, peak 0.3-1.1s, accelerating lift)",
+    "modes": [
+      "autoplay",
+      "live",
+      "scrub",
+      "fit+flip divider"
+    ],
+    "warp": "0.75% of width",
+    "parallax": "far layer 5% / near layer 27% lateral"
   }
 }
