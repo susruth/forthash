@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile, copyFile, cp, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
-import { services, guides, process as stages } from './content.mjs';
+import { services, process as stages } from './content.mjs';
 import { renderHome } from './v3/home.mjs';
 import { renderInner } from './v3/pages.mjs';
 import { loadPosts } from './posts.mjs';
@@ -11,14 +11,10 @@ const dist = resolve(root, 'dist');
 // Start clean so a deleted or renamed post does not linger in the output.
 await rm(dist, { recursive: true, force: true });
 const origin = 'https://forthash-protocol-security.susruth650207.chatgpt.site';
-// Research = Markdown posts from content/research (newest first), then the original guides in content.mjs.
+// Research posts are Markdown files in content/research (see content/research/README.md), newest first.
 // DRAFTS=1 npm run build also publishes posts marked "draft: true", for local review only.
-const posts = await loadPosts(root, { reservedSlugs: guides.map(g => g.slug), includeDrafts: process.env.DRAFTS === '1' });
-const guideArt = ['colosseum', 'portunus'];
-const research = [
-  ...posts,
-  ...guides.map((g, i) => ({ kind: 'guide', ...g, cover: { src: `/brand/Imagery/engravings/${guideArt[i % 2]}-cobalt.jpg`, gray: `/brand/Imagery/engravings/${guideArt[i % 2]}-gray.jpg` } }))
-];
+const posts = await loadPosts(root, { includeDrafts: process.env.DRAFTS === '1' });
+const research = posts;
 const sampleReportData = JSON.parse(await readFile(resolve(root,'public/reports/forthash-sample-audit-report.json'),'utf8'));
 const reportAssetVersion = encodeURIComponent(sampleReportData.sha256.slice(0,12));
 const sampleReport = {...sampleReportData,pdf:`${sampleReportData.pdf}?v=${reportAssetVersion}`,cover:`${sampleReportData.cover}?v=${reportAssetVersion}`};
@@ -80,9 +76,6 @@ function processStack() {
   ];
   return `<ol class="process-stack" aria-label="Audit process">${stages.map(([name, copy], i) => `<li class="process-card process-card-${i+1}" style="--step:${i}"><div class="process-card-copy"><span class="process-step">Step 0${i+1}</span><div><h3>${name}</h3><p>${copy}</p></div></div><div class="process-card-visual" aria-hidden="true">${visuals[i]}</div></li>`).join('')}</ol>`;
 }
-function researchList() {
-  return `<ul class="research-list" aria-label="Security guides">${guides.map(g=>`<li><a class="research-entry" href="/research/${g.slug}/" aria-labelledby="guide-${g.slug}"><p class="research-meta"><span>${escape(g.category)}</span><span>${escape(g.time)} read</span></p><div class="research-entry-copy"><h3 id="guide-${g.slug}">${escape(g.title)}</h3><p>${escape(g.summary)}</p></div><span class="research-read" aria-hidden="true">Read guide ${forward}</span></a></li>`).join('')}</ul>`;
-}
 function scopeDiagram(labels = ['Permissions', 'Contract logic', 'Asset flows']) {
   return `<figure class="scope-diagram"><figcaption class="diagram-heading">Review boundaries</figcaption><ul class="diagram-track">${labels.map(x=>`<li class="scope-node">${escape(x)}</li>`).join('')}</ul></figure>`;
 }
@@ -117,7 +110,7 @@ const home = `<section class="hero"><div class="hero-art" aria-hidden="true"></d
 <section class="section bone expertise-section"><div class="wrap"><div class="section-title"><div><h2>What we review</h2></div></div>${expertiseAccordion()}</div></section>
 <section class="section work-home assessment-section" id="assessment" aria-labelledby="assessment-title"><div class="wrap assessment-layout"><div class="assessment-copy"><h2 id="assessment-title">How we document findings</h2><p class="assessment-intro">Every finding connects the evidence, impact, and fix.</p>${findingPreview()}<a class="text-link assessment-report-link" href="${escape(sampleReport.pdf)}">Read the sample audit report ${forward}</a></div>${auditPdfViewer()}</div></section>
 <section class="section process-section" aria-labelledby="process-title"><div class="wrap"><div class="section-title"><h2 id="process-title">The audit process</h2></div>${processStack()}</div></section>
-<section class="section bone blog-section"><div class="wrap"><div class="blog-heading"><h2>Security guides</h2>${textLink('All research','/research/')}</div>${researchList()}</div></section>`;
+<section class="section bone blog-section"><div class="wrap"><div class="blog-heading"><h2>Security guides</h2>${textLink('All research','/research/')}</div></div></section>`;
 
 const servicesPage = `${pageHero('Security reviews for Web3 teams','Choose the review that fits your code, architecture, and release.')}<section class="section bone"><div class="wrap">${serviceCards()}<div class="scope-callout"><span>Not sure where to start?</span>${textLink('Help define my scope','/contact/?service=Help%20defining%20the%20scope')}</div></div></section><section class="section" id="how-we-work"><div class="wrap"><div class="section-title"><h2>How an audit works</h2></div>${processFlow()}<div class="output-strip"><span>Defined scope</span><span>Reproducible findings</span><span>Remediation guidance</span><span>Fix review</span></div></div></section><section class="section bone"><div class="wrap faq-layout"><div><h2>Planning your audit</h2></div>${faq([['When should we start?','Start the conversation during release planning. A code review works best with a stable snapshot and time reserved for remediation.'],['What should we share?','Your repository or code snapshot, architecture, components in scope, and target timeline. Describe private code first so we can agree access.'],['How is the engagement priced?','Scope and timing determine the proposal. Share your project details so we can agree the review boundaries before estimating.']])}</div></section>${contactBand()}`;
 function servicePage(s) {
@@ -129,10 +122,6 @@ const reportPage = `<section class="page-hero"><div class="wrap"><nav class="bre
     guardian = next;
 }</code></pre></div><div class="finding-columns"><div><h3>Impact</h3><p>Unauthorized control of the pause role could interrupt the vault’s operations.</p></div><div><h3>Evidence</h3><p>Call the setter from an unprivileged address, then attempt a guardian-only operation.</p></div></div></div><div id="fix-panel" role="tabpanel" aria-labelledby="fix-tab" tabindex="0" hidden><p class="card-meta">Example remediation plan</p><h2>Make the<br>permission explicit.</h2><div class="remediation-steps"><div><span>01</span><h3>Restrict assignment</h3><p>Require a dedicated administrator role before guardian updates.</p></div><div><span>02</span><h3>Test both paths</h3><p>Check that authorized changes work and unauthorized calls revert.</p></div><div><span>03</span><h3>Review the design</h3><p>Confirm role administration, revocation, and handover match the intended trust model.</p></div></div><div class="verification-note">${icon('document')}<p>This example demonstrates a verification plan. It is not a report on a deployed protocol.</p></div></div></div><div class="report-reference"><span>Reference: access-control patterns</span><a href="https://docs.openzeppelin.com/contracts/5.x/access-control" target="_blank" rel="noopener noreferrer">OpenZeppelin documentation ${external}</a></div></div></section>${contactBand()}`;
 
-const researchPage = `${pageHero('Security research and guides','Practical guides to review readiness and protocol testing.')}<section class="section bone blog-section"><div class="wrap">${researchList()}</div></section>${contactBand()}`;
-function guidePage(g) {
-  return `<section class="article-hero"><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/research/">Research</a><span aria-hidden="true">›</span><span>${g.category}</span></nav><p class="card-meta article-meta"><span>${g.category}</span><span>${g.time} read</span></p><h1>${g.title}</h1><p class="lead">${g.intro}</p></div></section><section class="section bone"><div class="wrap article-layout"><aside class="article-index"><h2 class="article-index-title">In this guide</h2>${g.sections.map(([title],i)=>`<a href="#step-${i+1}"><span>0${i+1}</span>${title}</a>`).join('')}</aside><article class="article-body">${g.sections.map(([title,copy],i)=>`<section id="step-${i+1}"><span class="article-step">0${i+1}</span><h2>${title}</h2><p>${copy}</p></section>`).join('')}<div class="article-takeaway"><h3>Summary</h3><p>${g.takeaway}</p></div><div class="article-references"><h3>Further reading</h3>${g.references.map(([title,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${title} ${external}</a>`).join('')}</div></article></div></section><section class="section"><div class="wrap article-next">${guides.filter(x=>x!==g).map(x=>`<h2>${x.title}</h2>${textLink('Read the guide',`/research/${x.slug}/`)}`).join('')}</div></section>${contactBand()}`;
-}
 const aboutPage = `${pageHero('About FortHash','A security partner for teams building the onchain world.')}<section class="section bone"><div class="wrap about-layout"><div><h2>Break.<br>Verify.<br>Harden.</h2></div><div class="principle-list">${[['Think like an adversary.','Follow the unexpected paths and question the assumptions.'],['Prove every finding.','Connect the vulnerability, evidence, and practical impact.'],['Stay close to the code.','Work with your engineers through review and remediation.']].map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section><section class="section"><div class="wrap split"><div><h2>Systems we review</h2>${textLink('Explore our services','/services/')}</div>${scopeDiagram(['Contracts & permissions','Protocol interactions','Supporting infrastructure'])}</div></section>${contactBand()}`;
 
 const contactPage = `<section class="contact-page"><div class="wrap contact-layout"><div class="contact-intro"><h1>Request an audit</h1><p class="lead">Share the essentials. We’ll start with the right questions.</p><a class="contact-address" href="mailto:inquire@forthash.com">inquire@forthash.com</a><div class="contact-checklist">${['The code or system in scope','Architecture & dependencies','Your chain & target timeline'].map(x=>`<div>${icon('check')}<span>${x}</span></div>`).join('')}</div><p class="contact-private">Private repository? Describe the scope first.</p></div><div class="form-shell"><form id="audit-form"><div class="form-row"><label>Project name<input name="project" autocomplete="organization" placeholder="Your protocol or company" required maxlength="140"></label><label>Work email<input name="email" type="email" autocomplete="email" placeholder="you@company.com" required maxlength="254"></label></div><label>Review type<select name="service"><option>Smart contract audit</option><option>Protocol security</option><option>Web3 infrastructure</option><option>Cryptographic review</option><option>Help defining the scope</option></select></label><div class="form-row"><label>Chain <span>(optional)</span><input name="chain" placeholder="Ethereum, Solana, or other" maxlength="140"></label><label>Target timeline <span>(optional)</span><input name="timeline" placeholder="Your intended review window" maxlength="140"></label></div><label>Repository or website <span>(optional)</span><input name="repository" type="url" placeholder="https://" maxlength="500"></label><label>What are you building?<textarea name="details" rows="3" placeholder="A brief description and the components to review…" maxlength="4000"></textarea></label><button class="button button-primary form-submit" type="submit">Prepare email enquiry</button><p class="form-note">Review your draft, then send it from your email app.</p></form><section id="enquiry-result" aria-labelledby="enquiry-title" hidden><h2 id="enquiry-title" tabindex="-1">Your enquiry draft</h2><p class="result-copy">Send this to inquire@forthash.com from your email app.</p><label>Your enquiry<textarea id="enquiry-draft" readonly rows="10"></textarea></label><div class="result-actions"><a id="open-enquiry" class="button button-primary" href="mailto:inquire@forthash.com">Open email app</a><button id="copy-enquiry" class="button button-outline" type="button">Copy enquiry</button></div><button id="edit-enquiry" class="text-link" type="button">Edit details</button><p class="copy-status" role="status" aria-live="polite"></p></section></div></div></section>`;
@@ -143,8 +132,7 @@ const pages = [
   ...services.map(s=>[`/services/${s.slug}/`,s.name,s.description,servicePage(s)]),
   ['/work/','Work','Explore the anatomy of a security assessment through an illustrative example.',workPage],
   ['/work/assessment-example/','Example Assessment','A clearly labeled fictional example showing scope, a finding, and a remediation plan.',reportPage],
-  ['/research/','Research','Practical field notes on audit readiness and protocol testing.',researchPage],
-  ...guides.map(g=>[`/research/${g.slug}/`,g.title,g.summary,guidePage(g)]),
+  ['/research/','Research','Practical field notes on audit readiness and protocol testing.',null],
   ...posts.map(p=>[`/research/${p.slug}/`,p.title,p.summary,null]),
   ['/about/','About','Independent security thinking for teams building the onchain world.',aboutPage],
   ['/contact/','Request an Audit','Prepare a security review enquiry to inquire@forthash.com.',contactPage],
@@ -153,7 +141,7 @@ const pages = [
 for (const [path,title,description,body,cls] of pages) {
   const folder = resolve(dist, `.${path}`);
   await mkdir(folder, {recursive:true});
-  await writeFile(resolve(folder, 'index.html'),path === '/' ? renderHome({origin,services,research,process:stages,socialProfiles,sampleReport}) : renderInner({path,title,description,origin,services,guides,posts,research,stages,socialProfiles,sampleReport}));
+  await writeFile(resolve(folder, 'index.html'),path === '/' ? renderHome({origin,services,research,process:stages,socialProfiles,sampleReport}) : renderInner({path,title,description,origin,services,posts,research,stages,socialProfiles,sampleReport}));
 }
 await cp(resolve(root,'public'),dist,{recursive:true});
 // Images and other files that sit next to a post's index.md are served from the post's URL.

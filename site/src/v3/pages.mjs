@@ -139,22 +139,7 @@ function research_(c) {
     + closing();
 }
 
-function guide_(c, g) {
-  const next = c.research.filter(x => x.slug !== g.slug).slice(0, 2);
-  return hero({ size: 'xs', crumb: `<a href="/research/">Research</a><span aria-hidden="true">/</span><span>${esc(g.category)}</span><span class="dot">·</span><span>${esc(g.time)} read</span>`, h1: esc(g.title), lede: g.intro })
-    + `<section class="sec"><div class="wrap art">
-  <aside class="art-idx"><p class="mono">In this guide</p>${g.sections.map(([t], i) => `<a href="#step-${i + 1}"><span class="mono">0${i + 1}</span>${esc(t)}</a>`).join('')}</aside>
-  <article class="art-body">
-    ${g.sections.map(([t, p], i) => `<section id="step-${i + 1}" class="rv"><span class="mono">0${i + 1}</span><h2>${esc(t)}</h2><p>${esc(p)}</p></section>`).join('')}
-    <div class="take rv"><b class="mono">Summary</b><p>${esc(g.takeaway)}</p></div>
-    <div class="refs rv"><b class="mono">Further reading</b>${g.references.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} <i>↗</i></a>`).join('')}</div>
-  </article>
-</div></section>`
-    + `<section class="sec next"><div class="wrap"><div class="sec-head row rv"><div><h2 data-par="-.05">Next <em>guide.</em></h2></div>${link('All research', '/research/')}</div><div class="cards2">${next.map(x => postCard(x).replaceAll('\n    ', '')).join('')}</div></div></section>`
-    + closing();
-}
-
-/** Card used on /research/, "Next guide" and (with its own markup) the home page. */
+/** Card used on /research/ and under each post; the home page has its own variant. */
 function postCard(g) {
   return `<a class="post wide rv" href="/research/${g.slug}/">
     <div class="thumb"><img data-par=".06" src="${g.cover.src}" alt="" width="1200" height="860"></div>
@@ -232,15 +217,14 @@ function privacy_() {
 }
 
 export function renderInner(ctx) {
-  const { path, services, guides, posts } = ctx;
+  const { path, services, posts } = ctx;
   let body;
   if (path === '/services/') body = services_(ctx);
   else if (path.startsWith('/services/')) body = service_(ctx, services.find(s => path === `/services/${s.slug}/`));
   else if (path === '/work/') body = work_(ctx);
   else if (path === '/work/assessment-example/') body = report_(ctx);
   else if (path === '/research/') body = research_(ctx);
-  else if (posts.some(p => path === `/research/${p.slug}/`)) body = post_(ctx, posts.find(p => path === `/research/${p.slug}/`));
-  else if (path.startsWith('/research/')) body = guide_(ctx, guides.find(g => path === `/research/${g.slug}/`));
+  else if (path.startsWith('/research/')) body = post_(ctx, posts.find(p => path === `/research/${p.slug}/`));
   else if (path === '/about/') body = about_(ctx);
   else if (path === '/contact/') body = contact_(ctx);
   else if (path === '/privacy/') body = privacy_(ctx);

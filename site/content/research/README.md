@@ -51,7 +51,7 @@ research post", or "write a guide", follow it exactly.
 Every element below is optional. A post can be three paragraphs, or it can use lists, code, tables,
 images and callouts. Using an element in one post has no effect on any other post.
 
-Two complete examples live next to this file:
+Two examples written to show the elements live next to this file:
 
 | Example | Shows |
 | --- | --- |
@@ -81,9 +81,8 @@ site/
   `/research/think-in-invariants/`. Use lowercase letters, numbers and single hyphens only.
 - Renaming a folder changes the URL. Avoid it once a post is public.
 - Folders whose names start with `_` or `.` are ignored. Use `_notes/` or similar for scratch work.
-- The two original guides ("How to prepare for a security audit" and "Writing invariants for protocol
-  tests") are still defined in `src/content.mjs` and keep their original layout. New posts must not reuse
-  their slugs: `prepare-for-a-security-review`, `think-in-invariants`.
+- Every research page on the site comes from this folder, including the first two guides,
+  `prepare-for-a-security-review/` and `think-in-invariants/`. They are short, plain examples of the format.
 
 ## Front matter
 
@@ -400,7 +399,6 @@ The build checks every post and stops with a message naming the file. Common one
 | `use "##" for sections` | Change the `#` heading in the body to `##`, or remove it if it repeats the title. |
 | `"##" headings must start a line of their own` | A `##` heading is inside a quote or list. Move it out. |
 | `folder name ... must be lowercase words joined by hyphens` | Rename the folder, e.g. `My_Post` to `my-post`. |
-| `is already used by an existing guide` | Choose another folder name. |
 | `"cover" must be one of ...` | Use an engraving name or the exact file name of an image in the folder. |
 | `must start with front matter` | The file must begin with a `---` line, with nothing before it. |
 

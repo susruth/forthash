@@ -168,7 +168,7 @@ async function listAssets(dir) {
  * Load every published post under content/research.
  * Folders starting with "_" or "." are ignored. Posts with "draft: true" are skipped unless includeDrafts is set.
  */
-export async function loadPosts(siteRoot, { reservedSlugs = [], includeDrafts = false } = {}) {
+export async function loadPosts(siteRoot, { includeDrafts = false } = {}) {
   const base = resolve(siteRoot, 'content/research');
   let entries;
   try { entries = await readdir(base, { withFileTypes: true }); } catch { return []; }
@@ -177,7 +177,6 @@ export async function loadPosts(siteRoot, { reservedSlugs = [], includeDrafts = 
     if (!entry.isDirectory() || entry.name.startsWith('_') || entry.name.startsWith('.')) continue;
     const slug = entry.name, dir = join(base, slug), file = `content/research/${slug}/index.md`;
     if (!SLUG.test(slug)) throw new PostError(file, `folder name "${slug}" must be lowercase words joined by hyphens, e.g. reviewing-upgradeable-contracts.`);
-    if (reservedSlugs.includes(slug)) throw new PostError(file, `"${slug}" is already used by an existing guide. Pick another folder name.`);
     let source;
     try { source = await readFile(join(dir, 'index.md'), 'utf8'); } catch { throw new PostError(file, 'missing. Each post folder needs an index.md.'); }
     const { data, body } = splitFrontMatter(file, source);
