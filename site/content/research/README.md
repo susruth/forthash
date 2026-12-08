@@ -51,14 +51,9 @@ research post", or "write a guide", follow it exactly.
 Every element below is optional. A post can be three paragraphs, or it can use lists, code, tables,
 images and callouts. Using an element in one post has no effect on any other post.
 
-Two examples written to show the elements live next to this file:
-
-| Example | Shows |
-| --- | --- |
-| `reviewing-upgradeable-contracts/` | Every element: lists, nested lists, numbered lists, a checklist, a quote, Note and Warning callouts, code blocks with file names and a diff, a table, an image with a caption, a divider, author, cover, summary and further reading |
-| `how-to-read-an-audit-report/` | Only some elements: paragraphs, bullet lists and one quote. No code, images, tables, author, cover or references |
-
-Both are placeholders and must be deleted before the site is published.
+The existing posts next to this file (`prepare-for-a-security-review/`, `think-in-invariants/`) are
+simple working examples: front matter, sections and paragraphs. The examples in
+[Elements you can use](#elements-you-can-use) show the rest.
 
 ## Folder layout
 
@@ -347,7 +342,8 @@ above it, or Markdown treats the line above as a heading.
   SVG. Keep each file under 500 KB.
 - Diagrams should use the brand palette: Paper `#F6F4EE` background, Cobalt `#2335D8` for lines and
   emphasis, Ink `#0A0B2E` for text, Mist `#5F648F` for labels, Rule `#CBD0EE` for hairlines. Square
-  corners. See `reviewing-upgradeable-contracts/proxy-layout.svg`.
+  corners. Text in an SVG shown as an image cannot use the site's fonts, so use a monospace font stack
+  such as `'JetBrains Mono', ui-monospace, Menlo, monospace` and check the labels fit.
 - **Alt text** (the words in `![...]`) is required in practice: describe what the image shows for someone
   who cannot see it. The caption (the quoted text) is optional and is shown to everyone.
 - For a **card image** other than the engravings, add a landscape image to the folder (it is cropped to
@@ -412,7 +408,7 @@ The build checks every post and stops with a message naming the file. Common one
 - [ ] No invented numbers or statistics. Claims about incidents or tools have a source in the text or in
       `references`.
 - [ ] Code examples compile, or are clearly labelled as simplified.
-- [ ] No placeholder or dummy posts remain (search for `DUMMY POST`).
+- [ ] No placeholder text or test posts remain.
 - [ ] `site/dist/` is not committed.
 
 ## Notes for agents
