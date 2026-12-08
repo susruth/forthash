@@ -13,14 +13,17 @@ FortHash's marketing website and internal audit workspace, with shared brand ass
 
 ## Marketing website
 
-Use Node.js 22.13 or newer. The marketing site has no npm dependencies.
+Use Node.js 22.13 or newer. The build has two npm dependencies, `marked` and `yaml`, for research posts.
 
 ```sh
+npm --prefix site ci
 npm --prefix site run build
 python3 -m http.server 4173 --bind 127.0.0.1 --directory site/dist
 ```
 
 Open <http://127.0.0.1:4173/>. Edit templates and content in `site/src/`, then rebuild. Brand assets and downloadable reports live in `site/public/`.
+
+Research posts are Markdown files in `site/content/research/`. To write one, follow [site/content/research/README.md](site/content/research/README.md).
 
 The enquiry form currently prepares an email draft; the planned Cloudflare enquiry backend is not implemented. Canonical URLs still point to the existing ChatGPT Site, and the visible layout grid is enabled for design review.
 
