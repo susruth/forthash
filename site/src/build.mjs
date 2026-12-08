@@ -1,13 +1,24 @@
-import { mkdir, readFile, writeFile, copyFile, cp } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, copyFile, cp, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { services, guides, process as stages } from './content.mjs';
 import { renderHome } from './v3/home.mjs';
 import { renderInner } from './v3/pages.mjs';
+import { loadPosts } from './posts.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
+// Start clean so a deleted or renamed post does not linger in the output.
+await rm(dist, { recursive: true, force: true });
 const origin = 'https://forthash-protocol-security.susruth650207.chatgpt.site';
+// Research = Markdown posts from content/research (newest first), then the original guides in content.mjs.
+// DRAFTS=1 npm run build also publishes posts marked "draft: true", for local review only.
+const posts = await loadPosts(root, { reservedSlugs: guides.map(g => g.slug), includeDrafts: process.env.DRAFTS === '1' });
+const guideArt = ['colosseum', 'portunus'];
+const research = [
+  ...posts,
+  ...guides.map((g, i) => ({ kind: 'guide', ...g, cover: { src: `/brand/Imagery/engravings/${guideArt[i % 2]}-cobalt.jpg`, gray: `/brand/Imagery/engravings/${guideArt[i % 2]}-gray.jpg` } }))
+];
 const sampleReportData = JSON.parse(await readFile(resolve(root,'public/reports/forthash-sample-audit-report.json'),'utf8'));
 const reportAssetVersion = encodeURIComponent(sampleReportData.sha256.slice(0,12));
 const sampleReport = {...sampleReportData,pdf:`${sampleReportData.pdf}?v=${reportAssetVersion}`,cover:`${sampleReportData.cover}?v=${reportAssetVersion}`};
@@ -134,6 +145,7 @@ const pages = [
   ['/work/assessment-example/','Example Assessment','A clearly labeled fictional example showing scope, a finding, and a remediation plan.',reportPage],
   ['/research/','Research','Practical field notes on audit readiness and protocol testing.',researchPage],
   ...guides.map(g=>[`/research/${g.slug}/`,g.title,g.summary,guidePage(g)]),
+  ...posts.map(p=>[`/research/${p.slug}/`,p.title,p.summary,null]),
   ['/about/','About','Independent security thinking for teams building the onchain world.',aboutPage],
   ['/contact/','Request an Audit','Prepare a security review enquiry to inquire@forthash.com.',contactPage],
   ['/privacy/','Website Privacy','How the FortHash enquiry form and website work.',privacyPage]
@@ -141,9 +153,15 @@ const pages = [
 for (const [path,title,description,body,cls] of pages) {
   const folder = resolve(dist, `.${path}`);
   await mkdir(folder, {recursive:true});
-  await writeFile(resolve(folder, 'index.html'),path === '/' ? renderHome({origin,services,guides,process:stages,socialProfiles,sampleReport}) : renderInner({path,title,description,origin,services,guides,stages,socialProfiles,sampleReport}));
+  await writeFile(resolve(folder, 'index.html'),path === '/' ? renderHome({origin,services,research,process:stages,socialProfiles,sampleReport}) : renderInner({path,title,description,origin,services,guides,posts,research,stages,socialProfiles,sampleReport}));
 }
 await cp(resolve(root,'public'),dist,{recursive:true});
+// Images and other files that sit next to a post's index.md are served from the post's URL.
+for (const p of posts) for (const asset of p.assets) {
+  const target = resolve(dist, 'research', p.slug, asset);
+  await mkdir(dirname(target), {recursive:true});
+  await copyFile(resolve(p.dir, asset), target);
+}
 // Fit the visible letters to the container while preserving the brand-pack paths.
 const wordmark = await readFile(resolve(root,'public/brand/Logo/Wordmark_Bone.svg'),'utf8');
 await writeFile(resolve(dist,'wordmark-bone-full.svg'),wordmark.replace('width="810.465" height="100" viewBox="0 0 810.465 100"',`width="${footerWordmarkBounds.width}" height="${footerWordmarkBounds.height}" viewBox="${footerWordmarkBounds.x} ${footerWordmarkBounds.y} ${footerWordmarkBounds.width} ${footerWordmarkBounds.height}"`));
@@ -158,4 +176,4 @@ await copyFile(resolve(root,'src/v3/transition.js'),resolve(dist,'transition.js'
 await writeFile(resolve(dist,'example-assessment.txt'),`FORTHASH / FH-SAMPLE-001\nILLUSTRATIVE ASSESSMENT — FICTIONAL CODE AND FINDINGS\n\nSCOPE\nGuardian assignment in a fictional vault.\n\nFH-001: Unrestricted guardian updates\nIllustrative severity: High\nThe example setter accepts a new guardian without authorization. An unprivileged account can assign itself the pause role.\n\nREMEDIATION PLAN\nRestrict assignment to an administrator role. Test authorized updates and unauthorized reverts. Review role administration and revocation.\n\nThis example demonstrates assessment structure and a verification plan. It is not a report on a deployed protocol.\nReference: https://docs.openzeppelin.com/contracts/5.x/access-control\n`);
 await writeFile(resolve(dist,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(([path])=>`<url><loc>${origin}${path}</loc></url>`).join('')}</urlset>`);
 await writeFile(resolve(dist,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
-console.log(`Built ${pages.length} FortHash pages.`);
+console.log(`Built ${pages.length} FortHash pages (${posts.length} Markdown research post${posts.length === 1 ? '' : 's'}).`);

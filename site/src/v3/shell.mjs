@@ -59,7 +59,7 @@ export function doc({ path, title, description, origin, body, socialProfiles }) 
 <meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="${origin}${path}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="/brand/Fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/brand/Tokens/forthash.css"><link rel="stylesheet" href="/v3.css?v=41">
+<link rel="stylesheet" href="/brand/Tokens/forthash.css"><link rel="stylesheet" href="/v3.css?v=42">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('fh-pt')){document.documentElement.classList.add('pt-in');sessionStorage.removeItem('fh-pt')}}catch(e){}if(!document.documentElement.classList.contains('pt-in'))document.documentElement.classList.add('intro')</script></head>
 <body class="v3"><div id="pt" aria-hidden="true"><canvas></canvas></div>${header(path)}<main id="main">${body}</main>${footer(socialProfiles)}
 <script src="/vendor/lenis/lenis.min.js"></script><script src="/brand/Imagery/hash-sky.js?v=15"></script><script src="/brand/Imagery/hash-dither.js?v=8"></script><script src="/transition.js?v=41"></script><script src="/v3.js?v=41"></script></body></html>`;

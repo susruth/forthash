@@ -3,9 +3,8 @@ const esc = v => String(v).replaceAll('&', '&amp;').replaceAll('<', '&lt;').repl
 const arrow = '<span class="arr" aria-hidden="true">→</span>';
 
 const engraving = { 'smart-contract-audits': 'pantheon', 'protocol-security': 'colosseum', 'web3-infrastructure': 'portunus', 'cryptographic-review': 'jove' };
-const guideArt = ['colosseum', 'portunus'];
 
-export function renderHome({ origin, services, guides, process, socialProfiles, sampleReport }) {
+export function renderHome({ origin, services, research: posts, process, socialProfiles, sampleReport }) {
   const title = 'Protocol Security — FORTHASH';
   const description = 'Independent Web3 security for smart contracts, protocols, and the infrastructure behind them.';
 
@@ -76,10 +75,10 @@ export function renderHome({ origin, services, guides, process, socialProfiles, 
 
   const research = `<section class="sec" id="research"><div class="wrap">
   <div class="sec-head row rv"><div><h2 data-par="-.05">Field notes, <em>in plain language.</em></h2></div>${link('All research', '/research/')}</div>
-  <div class="cards2">${guides.map((g, i) => `<a class="post wide rv" href="/research/${g.slug}/">
-    <div class="thumb">${i === 0
-      ? `<img src="/brand/Imagery/engravings/${guideArt[i]}-cobalt.jpg" alt="" width="1200" height="860">`
-      : `<img src="/brand/Imagery/engravings/${guideArt[i]}-cobalt.jpg" alt="" width="1200" height="860"><canvas class="mix" data-fh-dither data-src="/brand/Imagery/engravings/${guideArt[i]}-gray.jpg" data-glyph="hash" data-cell="8" data-bg="#F6F4EE" aria-hidden="true"></canvas>`}</div>
+  <div class="cards2">${posts.slice(0, 2).map((g, i) => `<a class="post wide rv" href="/research/${g.slug}/">
+    <div class="thumb">${i === 0 || !g.cover.gray
+      ? `<img src="${g.cover.src}" alt="" width="1200" height="860">`
+      : `<img src="${g.cover.src}" alt="" width="1200" height="860"><canvas class="mix" data-fh-dither data-src="${g.cover.gray}" data-glyph="hash" data-cell="8" data-bg="#F6F4EE" aria-hidden="true"></canvas>`}</div>
     <div class="body"><div class="meta mono"><span>${esc(g.category)}</span><span>${esc(g.time)} read</span></div><h3>${esc(g.title)}</h3><p>${esc(g.summary)}</p></div>
   </a>`).join('')}</div>
 </div></section>`;
@@ -108,7 +107,7 @@ export function renderHome({ origin, services, guides, process, socialProfiles, 
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="${origin}/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="/brand/Fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/brand/Tokens/forthash.css"><link rel="stylesheet" href="/v3.css?v=41">
+<link rel="stylesheet" href="/brand/Tokens/forthash.css"><link rel="stylesheet" href="/v3.css?v=42">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('fh-pt')){document.documentElement.classList.add('pt-in');sessionStorage.removeItem('fh-pt')}}catch(e){}if(!document.documentElement.classList.contains('pt-in'))document.documentElement.classList.add('intro')</script></head>
 <body class="v3"><div id="pt" aria-hidden="true"><canvas></canvas></div>${header}<main id="main">${hero}${review}${creed}${proc}${sample}${research}${cta}</main>${footer}
 <script src="/vendor/lenis/lenis.min.js"></script><script src="/brand/Imagery/hash-sky.js?v=15"></script><script src="/brand/Imagery/hash-dither.js?v=8"></script><script src="/transition.js?v=41"></script><script src="/v3.js?v=41"></script></body></html>`;
