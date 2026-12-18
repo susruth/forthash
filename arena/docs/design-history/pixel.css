@@ -1,0 +1,189 @@
+:root {
+  --pixel: "Silkscreen", var(--mono);
+}
+.veil-avatar {
+  background-image: url(/art/portraits-px.png);
+  image-rendering: pixelated;
+}
+.veil-portal {
+  background-color: #101519;
+  background-image: radial-gradient(#8598a024 1px, transparent 1px);
+  background-size: 17px 17px;
+}
+.signal-lab {
+  width: min(100%, 72vh);
+  aspect-ratio: 1;
+  position: relative;
+  mix-blend-mode: lighten;
+}
+.signal-lab img {
+  height: 100%;
+  image-rendering: pixelated;
+}
+.signal-lab i,
+.scene-xor:after {
+  position: absolute;
+  width: 1%;
+  height: 1%;
+  background: #aaffcd;
+  left: 58%;
+  top: 38%;
+  animation: monitor 3s steps(1) infinite;
+}
+@keyframes monitor {
+  0%,
+  34%,
+  70% {
+    opacity: 0;
+  }
+  25%,
+  55% {
+    opacity: 1;
+  }
+}
+.plate-rail,
+.report-code,
+.atlas-plate small {
+  font-family: var(--pixel);
+  letter-spacing: 0;
+}
+.atlas-progress progress,
+.veil-achievements progress,
+.report progress {
+  mask-image: repeating-linear-gradient(
+    90deg,
+    black 0 calc(5% - 2px),
+    transparent calc(5% - 2px) 5%
+  );
+}
+.atlas-point.station {
+  width: var(--room-size, 120px);
+  height: var(--room-size, 120px);
+  border: none;
+  background: none;
+  border-radius: 2px;
+  outline: none;
+  box-shadow: none;
+  mix-blend-mode: lighten;
+}
+.atlas-point.station:focus-visible {
+  outline: 2px solid var(--ink);
+}
+.station .scene {
+  position: absolute;
+  inset: 0;
+  background: #111619 url(/art/stations-px.png) 0 0/200% 200%;
+  background-blend-mode: lighten;
+  clip-path: polygon(0 24%, 57% 0, 100% 20%, 100% 81%, 50% 100%, 0 82%);
+  image-rendering: pixelated;
+}
+.station .scene-vigenere {
+  background-position: 100% 0;
+}
+.station .scene-xor {
+  background-position: 0 100%;
+}
+.station .scene-rsa {
+  background-position: 100% 100%;
+}
+.scene-xor:after {
+  content: "";
+  top: 45%;
+  left: 79%;
+  width: 2%;
+  height: 2%;
+}
+.station.locked:not(:hover):not([aria-pressed="true"]) .scene {
+  filter: saturate(0.47) brightness(0.88);
+}
+.station .probe {
+  position: absolute;
+  right: 0;
+  bottom: 5%;
+  border-radius: 2px;
+  width: 28px;
+  height: 28px;
+}
+.station.reverse .probe {
+  right: auto;
+  left: 0;
+}
+.station .probe svg {
+  width: 16px;
+}
+.station .atlas-caption {
+  left: calc(100% + 12px);
+}
+.station.reverse .atlas-caption {
+  left: auto;
+  right: calc(100% + 12px);
+}
+.station[aria-pressed="true"].atlas-point:before {
+  inset: -1px;
+  background:
+    linear-gradient(currentColor, currentColor) top left,
+    linear-gradient(currentColor, currentColor) bottom right;
+  background-size: 14px 3px;
+  background-repeat: no-repeat;
+  border: none;
+  border-radius: 0;
+  animation: none;
+}
+.station[aria-pressed="true"] .scene,
+.report-award .veil-relic {
+  animation: reveal-sprite 0.38s steps(9) both;
+}
+@keyframes reveal-sprite {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.module-strip > svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.module-strip .led {
+  border-radius: 0;
+}
+.card.busy .led {
+  animation: measure 0.6s steps(3) infinite;
+}
+@keyframes measure {
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (max-width: 780px) {
+  .signal-lab {
+    width: min(26vh, 100%);
+  }
+}
+@media (max-width: 620px) {
+  .atlas-point.station {
+    width: 80px;
+    height: 80px;
+  }
+  .station .probe {
+    width: 22px;
+    height: 22px;
+  }
+  .station .atlas-caption {
+    left: calc(100% + 7px);
+    max-width: 45vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signal-lab i,
+  .scene-xor:after,
+  .card.busy .led,
+  .station[aria-pressed="true"] .scene,
+  .report-award .veil-relic {
+    animation: none;
+  }
+}

@@ -1,0 +1,211 @@
+// A single integer grid for the enamel badges and instrument strip stamps.
+const stamps = {
+  input: [8, 12, 126, 127, 126, 12, 8],
+  arithmetic: [8, 8, 8, 127, 8, 8, 8],
+  number: [18, 18, 127, 18, 127, 18, 18],
+  quantum: [0, 34, 85, 73, 85, 34, 0],
+  logic: [120, 68, 66, 67, 66, 68, 120],
+  output: [127, 65, 93, 65, 127, 8, 62],
+  helper: [8, 42, 28, 119, 28, 42, 8],
+  control: [62, 65, 64, 71, 66, 65, 62],
+  verified: [8, 62, 127, 125, 91, 54, 8],
+  archive: [127, 65, 127, 62, 34, 54, 62],
+  scholar: [8, 28, 127, 62, 28, 54, 65],
+};
+const modules = [
+  "input",
+  "arithmetic",
+  "number",
+  "quantum",
+  "logic",
+  "output",
+  "helper",
+  "control",
+] as const;
+export function Stamp({ kind }: { kind: number | keyof typeof stamps }) {
+  const rows =
+    stamps[typeof kind === "number" ? (modules[kind] ?? "helper") : kind];
+  return (
+    <svg
+      aria-hidden="true"
+      width="21"
+      height="21"
+      viewBox="0 0 7 7"
+      fill="currentColor"
+      stroke="none"
+      shapeRendering="crispEdges"
+    >
+      {rows.map((row, y) => (
+        <path
+          key={y}
+          d={Array.from({ length: 7 }, (_, x) =>
+            row & (64 >> x) ? "M" + x + " " + y + "h1v1h-1z" : "",
+          ).join("")}
+        />
+      ))}
+    </svg>
+  );
+}
+
+// Museum sprites are drawn once, one horizontal run per colour at a time.
+function draw(id: string) {
+  const pixels = Array.from({ length: 64 }, () => Array<string>(64).fill(""));
+  const palette: Record<string, string> = {
+    k: "#090e14",
+    d: "#212e36",
+    s: "#405460",
+    b: "#66869a",
+    t: "#39847e",
+    m: "#7cd5bb",
+    w: "#fff0c8",
+    i: "#d0bc93",
+    a: "#91603a",
+    g: "#da9447",
+    y: "#ffd47b",
+    o: "#fb723a",
+    v: "#86b5e4",
+  };
+  function box(x: number, y: number, w: number, h: number, c: string) {
+    for (let j = y; j < y + h; j++) pixels[j].fill(c, x, x + w);
+  }
+  function disc(r: number, c: string, cy = 31) {
+    for (let y = -r; y <= r; y++) {
+      const x = Math.floor(Math.sqrt(r * r - y * y));
+      box(31 - x, cy + y, 2 * x + 1, 1, c);
+    }
+  }
+  if (id === "caesar") {
+    disc(28, "k", 34);
+    disc(27, "a", 34);
+    disc(27, "k");
+    disc(26, "w");
+    disc(25, "g");
+    disc(24, "y");
+    disc(19, "a");
+    disc(18, "k");
+    disc(17, "t");
+    disc(16, "d");
+    disc(11, "t");
+    disc(10, "s");
+    for (let n = 0; n < 26; n++) {
+      const angle = (n * Math.PI) / 13;
+      for (let r = 13; r <= 24; r++) {
+        if (r > 15 && r < 20) continue;
+        box(
+          31 + Math.round(Math.sin(angle) * r),
+          31 - Math.round(Math.cos(angle) * r),
+          1,
+          1,
+          r < 16 ? "m" : n % 2 ? "a" : "d",
+        );
+      }
+    }
+    for (let i = -7; i <= 16; i++)
+      box(30 + Math.round(i * 0.5), 31 - i, 3, 1, i < 0 ? "i" : "o");
+    disc(5, "k");
+    disc(4, "y");
+    disc(3, "g");
+    disc(2, "a");
+    box(30, 29, 2, 2, "w");
+  } else if (id === "vigenere") {
+    box(1, 15, 62, 37, "k");
+    box(2, 16, 60, 34, "a");
+    box(3, 16, 58, 30, "y");
+    box(4, 17, 56, 28, "i");
+    for (const y of [18, 28, 37]) {
+      box(4, y, 56, 8, "d");
+      box(5, y, 54, 7, y === 28 ? "t" : "w");
+      for (let x = 6; x < 59; x += 2)
+        box(x, y, 1, x % 8 === 6 ? 5 : 2, y === 28 ? "m" : "a");
+    }
+    box(36, 11, 13, 41, "k");
+    box(37, 12, 11, 39, "o");
+    box(38, 16, 9, 30, "k");
+    box(39, 17, 7, 28, "b");
+    for (const y of [18, 28, 37]) box(39, y, 7, 6, "w");
+    box(42, 16, 1, 30, "o");
+    box(39, 13, 7, 1, "y");
+    box(41, 48, 3, 2, "d");
+  } else if (id === "xor") {
+    for (let i = 0; i < 9; i++)
+      box(10 - i, 12 + i, 45 + 2 * i, 1, i === 0 ? "k" : i === 8 ? "w" : "i");
+    box(1, 21, 62, 30, "k");
+    box(2, 21, 60, 27, "t");
+    box(3, 21, 58, 1, "m");
+    box(5, 25, 54, 17, "d");
+    for (let i = 0; i < 8; i++) {
+      const x = 9 + 6 * i,
+        on = (0xb2 >> i) & 1;
+      box(x, 27, 3, 2, on ? "o" : "s");
+      box(x - 1, 31, 5, 9, "k");
+      box(x + 1, 33, 1, 5, "b");
+      box(x, on ? 32 : 36, 3, 3, "i");
+      box(x, on ? 32 : 36, 3, 1, "w");
+    }
+    for (let i = 0; i < 8; i++) box(34 + i * 3, 44, 2, 2, "d");
+    box(6, 44, 13, 2, "w");
+  } else {
+    for (let n = 12; n < 54; n += 4) {
+      box(n, 3, 2, 58, "g");
+      box(3, n, 58, 2, "y");
+      box(n, 3, 1, 57, "w");
+    }
+    for (const [r, c] of [
+      [7, "k"],
+      [9, "b"],
+      [10, "d"],
+      [12, "s"],
+      [17, "k"],
+      [19, "y"],
+      [21, "d"],
+      [22, "v"],
+      [23, "t"],
+    ] as const)
+      box(r, r, 64 - 2 * r, 64 - 2 * r, c);
+    for (let n = 14; n < 52; n += 4) {
+      box(n, 12, 1, 5, "m");
+      box(12, n, 5, 1, "b");
+      box(n, 47, 1, 5, "b");
+      box(47, n, 5, 1, "m");
+    }
+    for (let y = 23; y < 40; y++) box(23, y, 40 - y, 1, "m");
+    for (let x = 24; x < 40; x += 4)
+      for (let y = 24; y < 40; y += 4) box(x, y, 3, 3, x + y < 63 ? "v" : "s");
+  }
+  const paths: Record<string, string> = {};
+  pixels.forEach((row, y) => {
+    for (let x = 0; x < 64;) {
+      const c = row[x],
+        start = x++;
+      while (x < 64 && row[x] === c) x++;
+      if (c)
+        paths[c] =
+          (paths[c] ?? "") +
+          "M" +
+          start +
+          " " +
+          y +
+          "H" +
+          x +
+          "v1H" +
+          start +
+          "z";
+    }
+  });
+  return (
+    <svg
+      aria-hidden="true"
+      width="100%"
+      height="100%"
+      viewBox="0 0 64 64"
+      shapeRendering="crispEdges"
+    >
+      {Object.entries(paths).map(([c, d]) => (
+        <path key={c} fill={palette[c]} d={d} />
+      ))}
+    </svg>
+  );
+}
+export const instruments = Object.fromEntries(
+  ["caesar", "vigenere", "xor", "rsa"].map((id) => [id, draw(id)]),
+);
