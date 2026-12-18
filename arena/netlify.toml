@@ -1,0 +1,7 @@
+# Set the Netlify site's base directory to arena in the FortHash repository.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
