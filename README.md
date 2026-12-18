@@ -1,6 +1,6 @@
 # FortHash
 
-FortHash's marketing website and internal audit workspace, with shared brand assets and security-report tooling.
+FortHash’s marketing website, internal audit workspace and interactive cryptography lab share this repository.
 
 ## Projects
 
@@ -8,6 +8,7 @@ FortHash's marketing website and internal audit workspace, with shared brand ass
 | --- | --- |
 | `site/` | Static marketing website, service pages, research guides, and the public sample report viewer |
 | `dashboard/` | Audit engagements, findings, code evidence, and versioned PDF reports built with React, Vinext, shadcn/ui, and Cloudflare D1 |
+| [`arena/`](arena/README.md) | Interactive cryptography briefings, a node-based laboratory and browser-local research progress |
 | `architecture/` | Proposed audit lifecycle and integration architecture |
 | `scripts/` | Public sample-report generation and historical report-comparison utilities |
 
@@ -23,6 +24,17 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory site/dist
 Open <http://127.0.0.1:4173/>. Edit templates and content in `site/src/`, then rebuild. Brand assets and downloadable reports live in `site/public/`.
 
 The enquiry form currently prepares an email draft; the planned Cloudflare enquiry backend is not implemented. Canonical URLs still point to the existing ChatGPT Site, and the visible layout grid is enabled for design review.
+
+## Cryptography arena
+
+Run the standalone learning platform from the repository root.
+
+```sh
+npm --prefix arena ci
+npm --prefix arena run dev -- --port 5173 --strictPort
+```
+
+Open [Arena](http://localhost:5173/) and create a local researcher ID. If the dashboard is already using port 5173, substitute 5174 for manual exploration. Arena’s browser tests and screenshot tooling use port 5173. See the [Arena README](arena/README.md) for test setup, saved circuits and assignment authoring.
 
 ## Audit workspace
 

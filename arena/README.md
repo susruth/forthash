@@ -1,100 +1,140 @@
-# Order of the Veil
+# FortHash Arena · Order of the Veil
 
-A browser-local cryptographic research institute with a research atlas, four interactive briefings and a node-based laboratory. Use Node 22.13+ or a newer LTS and npm.
+Arena is a browser-based cryptography lab. Read a research briefing, experiment with a cipher, then build a circuit that demonstrates what you learned. The verifier checks the submitted value and the operations that produced it.
+
+[![The research atlas with the first assignment selected](docs/screenshots/atlas.jpg)](docs/screenshots/atlas.jpg)
+
+[Briefing](docs/screenshots/briefing.jpg) · [Interactive wheel](docs/screenshots/wheel.jpg) · [Laboratory](docs/screenshots/laboratory.jpg) · [Researcher profile](docs/screenshots/profile.jpg) · [Mobile atlas](docs/screenshots/atlas-mobile.jpg)
+
+## Run locally
+
+Use Node.js 22.13 or newer and npm. From the FortHash repository root, run
 
 ```sh
 cd arena
 npm ci
-npm run dev
+npm run dev -- --port 5173 --strictPort
 ```
 
-Open the URL printed by Vite and create a local researcher ID. Follow the Caesar, Vigenère and XOR assignments in sequence or open the independent **Harvest Now, Decrypt Later** study. Numbered atlas stations show dependencies and progress. Use the shortcuts below the graph to jump to a released study. Future stations are marked upcoming.
+Open [localhost:5173](http://localhost:5173/) and create a local researcher ID. Arena runs without a backend or API keys.
 
-Each briefing has seven sections with a worked example, editable instrument, training circuit and two knowledge checks. Allow about six to seven minutes for each introduction. Choose **Enter laboratory**, build a circuit and select **Submit Solution → Verify circuit**. Use **Briefing** to return to the same reading position. Success awards XP, fragments, a museum artifact and tool unlocks once. A successful attempt without hints grants mastery. Reset the flow for a fresh attempt.
+**Port conflict?** The FortHash dashboard also uses port 5173 in its local setup. For manual exploration, stop any existing Arena server, then start Arena with `npm run dev -- --port 5174` and open [localhost:5174](http://localhost:5174/). The automated browser tests and screenshot script expect Arena at `http://localhost:5173`. Each port has separate browser storage.
 
-The standalone laboratory remains accessible at `/#legacy`. The RSA study reads the old `quanta-v1` graph on first use and saves subsequent changes under a researcher-specific key. The standalone route continues to use its original key. Existing IDs, graph formats, reward claims, avatar indices and showcased items remain compatible. The RSA verifier still requires the educational quantum method.
+## Playable assignments
 
-[Atlas](docs/screenshots/atlas.jpg) · [Briefing](docs/screenshots/briefing.jpg) · [Interactive wheel](docs/screenshots/wheel.jpg) · [Laboratory](docs/screenshots/laboratory.jpg) · [Research record](docs/screenshots/profile.jpg) · [Mobile](docs/screenshots/atlas-mobile.jpg)
+| Assignment | Topic | Briefing | Experiment | Availability |
+| --- | --- | ---: | ---: | --- |
+| The Emperor’s Message | Caesar cipher | 6 min | 4 min | Start here |
+| A Repeating Secret | Vigenère cipher | 7 min | 6 min | Complete The Emperor’s Message |
+| The Hidden Mask | Bitwise XOR | 6 min | 5 min | Complete A Repeating Secret |
+| Harvest Now, Decrypt Later | Quantum threats and toy RSA | 4 min | 35 min | Independent study |
 
-## Project layout
+Times are estimates. Use **Jump to** below the atlas to find a released assignment. Stations marked **Upcoming** preview the planned curriculum.
 
-| Path | Contents |
+1. Select **Begin assignment**. Each briefing includes a worked example, an interactive experiment, a practice circuit and knowledge checks.
+2. Choose **Enter laboratory**. The **Brief** panel lists your objective and public inputs. Use **Briefing** to return to your reading position without losing the circuit.
+3. Connect your result to **Submit answer**. Use **Run Flow** to inspect the calculation, then **Submit Solution → Verify circuit** to submit it. Verification runs the circuit again, so random draws and measurements may change.
+4. Review the findings and rewards. Each assignment grants XP, fragments, an artifact and tool unlocks once. Completing it without hints earns mastery. You can revisit your circuit from the completion screen.
+
+## Laboratory guide
+
+[![The light laboratory with a selected block, its inspector and the execution log](docs/screenshots/laboratory.jpg)](docs/screenshots/laboratory.jpg)
+
+Click a block in **Blocks** or drag it onto the canvas. Drag from a filled output circle to a compatible open input circle. Select a node to inspect it. If the inspector is closed, click the selected node again. **Run node** evaluates that node and its inputs.
+
+| Action | Shortcut or gesture |
 | --- | --- |
-| `src/main.tsx` | Application entry and routing |
-| `src/engine/` | Math, block definitions, execution and verification |
-| `src/laboratory/` | Node editor, controls, panels and execution state |
-| `src/platform/` | Assignments, briefings, atlas, profiles and persistence |
-| `src/styles/` | Shared tokens and stylesheets |
-| `public/art/` | Artwork served by Vite |
-| `tests/` | Engine, editor and learning journey tests |
-| `scripts/` | Screenshot capture |
-| `docs/` | [Architecture](docs/ARCHITECTURE.md), [artwork](docs/ART.md), screenshots and design history |
+| Select, pan or fit the graph | `V`, `H` or `F` |
+| Pan temporarily | Space + drag |
+| Select an area | Shift + drag |
+| Duplicate the selection | Ctrl/⌘ + D |
+| Delete a block or wire | Right-click it, or select it and press Delete |
+| Undo or redo | Ctrl/⌘ + Z or Ctrl/⌘ + Shift + Z |
+| Run the graph | Ctrl/⌘ + Enter |
+| Open help | `?` or the canvas info button |
 
-## Local data and trust
+Drag a panel divider to resize it. Double-click a side divider to restore its width. The inspector and console stay collapsed during runs if you close them.
 
-Identity switching is a local profile selector. Anyone with access to the same browser can choose a profile or edit its data. There are no passwords, remote accounts or server-side checks. Anyone clearing site storage loses all local progress. Export important graphs from the editor. Each profile has one independent saved graph and hint counter per quest. Reading position, worked steps and instrument settings use sessionStorage per tab, researcher and assignment. Panel preferences and shortcuts apply across identities on the device. Verification checks the output and the operations that actually fed the submission in the local runtime. A production deployment would need authenticated accounts, server-side verification and durable atomic reward claims.
+Use the keyboard icon beside block search to customize shortcuts. By default, `A` adds Addition and `S` adds Subtraction where those blocks are available. Choose the dash to clear a binding. Canvas shortcuts `F`, `H` and `V` are reserved.
 
-## Laboratory
+### Values and expressions
 
-**Brief** contains the scenario and public parameters. Drag a block onto the canvas or click it to add it. Connect a right-side output to a left-side input. If the inspector is closed, click a selected node again to open it. Closing the inspector or console keeps it collapsed during runs and edits. Right-click a block or wire to delete it. Deleting a loop removes its contents. Undo restores the deletion.
+For optional inputs, enter a value in the inspector or connect a wire. A wire overrides the saved expression until you disconnect it. Constants and numeric inputs accept expressions such as `(7^4 - 1) mod 15`, `gcd(48, 15)` and `inverse(7, 17)`. Other supported functions include `lcm`, `sqrt`, `abs` and `powmod`. The archive study also uses the symbols `N`, `e` and `C`.
 
-Use **F** to fit the graph, **H** to pan, **V** to select, and **?** or the info button in the upper-right of the canvas for help. Drag the top of the console to resize it. The graph saves in localStorage. The top-right menu imports and exports JSON.
+Classical calculations use exact integers with a 4,096-bit result limit. Division and square roots must produce integers.
 
-Open **Blocks → Challenge helpers** for the φ(N) calculator and Quantum period simulator. Both are restricted to this archive. The simulator uses a bounded classical calculation to reproduce the ideal repeat distance and displays a binned illustration of the ideal phase probabilities. The verifier recognizes the simulator when its output contributes to the submitted calculation.
+### Loops, branches and stored values
 
-Use the keyboard icon beside block search or **Help → Configure block shortcuts** to assign letters or digits. A adds Addition and S adds Subtraction by default. Choose the dash to clear a binding. F, H and V remain reserved for canvas actions. Bindings save locally, separately from exported flows.
+In assignments that allow **Logic & control**, drag **Loop** onto the canvas and place blocks inside its frame. Moving, duplicating or deleting the frame includes its contents. Undo restores a deleted frame.
 
-Arithmetic, number theory, and logic blocks accept values in the inspector. Canvas ports show read-only values. For Conditional, select true or false or connect a Boolean wire. Each port can use a wire or a typed expression. A wire takes precedence until disconnected.
+- **Carry a value.** The optional **Initial value** defaults to zero. Read **Current value** inside the loop and wire an integer to **Next value**. **Final result** exposes the last value. The inspector keeps the latest 100 passes.
+- **Stop a loop.** With no maximum and no **Stop if true** connection, the loop runs eight passes. Connecting a stop condition removes that fallback. An explicit maximum still applies. If the condition never becomes true, use **Stop run**.
+- **Choose a branch.** **Conditional** selects a value. **If / Else** uses blue triangles to control which blocks execute. A dashed connection marks a skipped path. **Break** exits the innermost loop and **Continue** starts the next pass. Both keep the current value unless you supply a replacement.
+- **Store a counter.** Place a **Variable** outside the loop. Feed it to **Addition** inside the frame, set the other input to 1 and connect the sum back to **Update**. If a branch skips the addition, the stored value stays unchanged. Each run starts from the initial value.
+- **Return multiple integers.** Drop each wire on **+ Result** to create a named output. You can also wire an internal calculation directly to an outside variable. A producer skipped on the final pass has no result for that pass. A loop that only updates variables can omit returned values.
+- **Nest loops.** Drop a loop inside another frame. The inner loop restarts on each outer pass and has its own stop condition and maximum.
+- **Sample a random integer.** The maximum is exclusive. The default range is 1 through 99. A block outside the loop draws once per run. An executed block inside the loop draws once per pass. All outgoing wires share the draw.
 
-Constants and typed inputs accept decimal integers, parentheses, N, e, C, arithmetic operators, mod, gcd, lcm, inverse, sqrt, abs and powmod. Division and square root require integral results. Calculations use BigInt with a 4096-bit result limit.
+### Educational simulation
 
-The educational register holds 1–6 qubits. Gates transform complex amplitudes, the illustrative oracle applies a phase using the fixed public modulus, and measurement samples the distribution without modifying upstream nodes. Hover over bars for individual values. This model does not simulate a full RSA-scale circuit. Verification is local and intended only for this toy archive.
+Quantum registers hold one to six qubits. Gates transform complex amplitudes, and measurement samples the distribution without changing upstream nodes. Hover over chart bars for individual values.
 
-## Design system
+The independent archive study provides two additional blocks under **Blocks → Challenge helpers**. The φ(N) calculator and quantum period simulator are scoped to the fictional exercise. The simulator uses a bounded classical calculation and illustrates idealized probabilities. It does not simulate a full RSA-scale quantum circuit.
 
-Shared color, spacing, type, radius, icon, motion and focus styles live in `src/styles/tokens.css`. The atlas and reading surfaces add scoped layouts. The laboratory uses `src/styles/base.css` for editor behavior and `src/styles/laboratory.css` for instrument details. The node strip identifies the module family. Input sockets have open centers, outputs are filled, and the control triangles retain their original behavior. See [artwork notes](docs/ART.md) for asset locations, generation prompts and the earlier technical plates. The paper and cobalt surfaces use Instrument Serif, Instrument Sans and JetBrains Mono. The light laboratory pairs a warm paper drafting grid with high-contrast cobalt controls. The reusable canvas renderer in `src/platform/Engraving.tsx` accepts local engraving sheets or procedural drawings and respects reduced motion.
+## Saved work and prototype limits
 
-## Code layout
+| Data | Where it lives |
+| --- | --- |
+| Researcher IDs, progress, rewards, circuits and hints | Browser local storage, with separate circuits and hint counts per researcher and assignment |
+| Reading position, worked steps and instrument settings | Session storage for the current tab, researcher and assignment |
+| Panel preferences and keyboard shortcuts | Shared across local profiles in the same browser origin |
 
-- `src/main.tsx` routes the map, profile, lessons, editor and completion pages. Each editor mount receives an `EditorSession`.
-- `src/platform/model.ts` defines quest and player types, prerequisite checks, mastery and idempotent reward claims. Stats derive from unique claims.
-- `src/platform/storage.ts` contains local profile access, graph migration and quest-aware import checks. Replace this adapter to change persistence.
-- `src/platform/quests.ts` holds content and curriculum. `src/platform/operations.ts` registers introductory sources and transformations, including text formatting over integer wires.
-- `src/platform/Academy.tsx` renders lessons and completion. `src/platform/QuestMap.tsx`, `Identity.tsx`, `Shell.tsx`, `Profile.tsx` and `Art.tsx` implement the rest of the learning environment.
-- `src/laboratory/workspace.tsx` manages shared editor state, history and persistence. `src/laboratory/useExecution.ts` controls runs and cancellation.
-- `src/engine/blocks.ts` defines the block library, graph validation and block evaluation. `src/engine/engine.ts` handles dependencies, loops and verification. `src/engine/math.ts` contains integer arithmetic and the quantum model.
+**Export important circuits as JSON** from the laboratory menu before clearing site data or changing browser origins. Imports and exports preserve the graph and named outputs. They exclude computed results, profile progress and shortcuts.
 
-## Adding an assignment
+The [standalone laboratory](http://localhost:5173/#legacy) still uses the original `quanta-v1` graph. On first use, the archive assignment can initialize its own copy from that graph. Subsequent edits are saved separately.
 
-1. In `src/platform/quests.ts`, add a unique ID and a `Quest` to the ordered curriculum. Set the region index, prerequisites, duration, difficulty, summary, rewards and unlocks. Multiple quests may depend on the same predecessor. Use `released: false` for an upcoming milestone. Assign a position in `src/platform/QuestMap.tsx` and a stable assignment number in `src/platform/model.ts`. Register a specimen index and period in `src/platform/Art.tsx`. Assign the corresponding illustration in `src/platform/QuestMap.tsx` and `src/platform/Academy.tsx`. See [the artwork notes](docs/ART.md) for plate ordering.
-2. Add `content` for a playable quest. Include objectives, teaching text, a KaTeX formula, a worked example with different data, a demo and knowledge check, public inputs, hints, mastery and a completion explanation. Add the numbered sections in `src/platform/briefings.ts`. Reuse an existing instrument or extend the demo union, instrument registry and training circuits in `src/platform/Instruments.tsx`. Use `useBench` for controls that should survive a trip to the laboratory.
-3. Specify ordinary `blocks` and quest-only `helpers`. Register new integer transformations or fixed sources in `src/platform/operations.ts` with named input ports, an evaluator and optional display formatter. Block names must be unique and stable for JSON compatibility. Keep public values in the brief and the operation registry consistent.
-4. Provide an `initial` factory using `make()` and named wire handles. The introductory `validation` strategy checks an exact result, a required operation and contributing source names independent of node order. Omit it only for the existing RSA proof strategy. Define a new strategy in the engine for a genuinely different rubric.
-5. Add successful and rejected fixture circuits to `tests/journey.test.mjs`, check replay and imports, then run the build and browser suite.
+Identity selection, verification and reward claims run locally. Anyone with browser access can switch profiles or edit local data. Production use would require authenticated accounts, server-side verification and durable, atomic reward claims.
 
-## Checks
+## Development
 
-Run `npm run build` to type-check and build. With the development server on localhost port 5173, run `npx playwright install chromium` once and then `npm test` for engine checks, the legacy editor regression suite, the assignment journey, map and profile tests and interactive briefing checks. The engraving regression test also exercises cursor response, reduced motion and plate changes. Run `npm run capture` with the same server to refresh the desktop and mobile screenshots. The completion screenshot contains a worked answer.
+Run these commands from `arena/`. The production build type-checks the source and writes Vite output to `dist/`.
 
-## Branching
+```sh
+npm run build
+```
 
-**If / Else** runs one branch. Set its Boolean in the inspector or wire a condition to the round input. Connect the white **True** triangle to the first calculation and **False** to **Break** or **Continue** inside the same loop. Use the right-hand triangle on a calculation to sequence another block. Blocks that need data from a skipped operation also skip. Independent blocks run unless a jump ends the pass.
+For browser checks, leave the development server running on port 5173. In a second terminal, install Chromium once and run the suite.
 
-**Break** exits only the innermost loop. **Continue** skips the remaining work and starts another pass. Both use the current value unless you supply a replacement through the optional value port or inspector. Connect an updated counter there if the next iteration needs it. The loop maximum still applies.
+```sh
+npx playwright install chromium
+npm test
+```
 
-## Loops and verification
+The six suites cover mathematical operations, the editor, assignment verification and rewards, atlas navigation, interactive briefings and engraving rendering. To run the engine checks alone without a server, use `node --experimental-strip-types tests/engine.test.mjs`.
 
-Find **Loop** in **Logic & control**. Click it to place a frame beside the graph, or drag it into free space. Select the frame to resize it or set an optional maximum number of passes. Drop blocks inside or drag existing blocks across its border. Moving or duplicating the frame includes its contents.
+Run `npm run capture` to refresh desktop and mobile previews in [docs/screenshots](docs/screenshots/). The completion screenshot contains a worked answer.
 
-- **Initial value** accepts an optional integer and defaults to zero. External inputs are evaluated once.
-- **Current value** feeds the carried integer into the body. Wire an internal integer to **Next value**.
-- **Stop if true** accepts an optional Boolean. The loop checks it after computing the next value.
-- **Final result** exposes the last value. The inspector shows the latest 100 passes.
+### Project layout
 
-To return multiple integers, drop each wire on **+ Result**. Each drop creates its own output. Connect each output to a separate Variable outside the loop. You can also wire each calculation directly to its outside Variable. A named output appears on the frame for each distinct source. Select the loop to rename or add outputs. Run Flow computes them together on the final pass, including a pass that exits via Break. A skipped producer has no result on that pass. Saved graphs preserve the wires and names, not the last run’s computed values.
+| Path | Responsibility |
+| --- | --- |
+| [src/main.tsx](src/main.tsx) | Routes, profile selection and editor sessions |
+| [src/engine/](src/engine/) | Block catalog, arithmetic, execution, control flow and verification |
+| [src/laboratory/](src/laboratory/) | React Flow canvas, panels, shortcuts, graph history and run controls |
+| [src/platform/](src/platform/) | Curriculum, briefings, atlas, profiles, rewards and storage |
+| [src/styles/](src/styles/) | Shared tokens, editorial layouts and laboratory styling |
+| [public/art/](public/art/) | Engraving sheets served by Vite |
+| [tests/](tests/) | Engine fixtures and Playwright browser checks |
+| [scripts/](scripts/) | Screenshot capture |
+| [docs/](docs/) | [Architecture](docs/ARCHITECTURE.md), [artwork notes](docs/ART.md), screenshots and design history |
 
-To nest loops, drag **Loop** inside a frame. Each outer pass runs the inner loop from its own initial value. For example, connect the outer **Current value** to the inner **Initial value**, then the inner **Final result** to the outer **Next value**. Each loop uses its own stop condition and pass count. Inner history shows the latest invocation.
+The interface uses Instrument Serif, Instrument Sans and JetBrains Mono. KaTeX renders mathematical notation. [Engraving.tsx](src/platform/Engraving.tsx) renders local illustrations and procedural drawings with an ASCII reveal that respects reduced motion.
 
-With a blank maximum, a loop runs eight passes only when **Stop if true** is disconnected. Connecting a condition removes the fallback. An explicit maximum still applies alongside a condition. The first one reached ends the loop. Use **Stop run** to interrupt execution. If a condition never becomes true and no maximum is set, the loop continues until you stop it. The Conditional block selects between its **true** and **false** inputs. Use one **Submit answer** block outside the frame. Verification reruns the graph, checks the executed mathematical dependencies and verifies the output against the archive. A fresh run can produce different measurement outcomes. This local teaching rubric cannot establish arbitrary circuit equivalence or prevent deliberate bypass.
+### Add an assignment
 
-**Inputs → Random integer** samples uniformly from the integers in `[min, max)` (1 through 99 by default). Edit both bounds in the inspector. **Variable** also takes its name and value directly in the inspector. Each input is optional. A wire overrides the matching field and disconnecting restores its saved expression. Inside a loop it draws once per pass and records recent draws in its inspector. Outside a loop it draws once per run. All outgoing wires share the same draw. The educational oracle accepts an optional wired base.
+1. **Define the assignment** in [quests.ts](src/platform/quests.ts). Give it a stable ID, region, prerequisites, difficulty, duration, rewards and unlocks. Use `released: false` for a preview. Check the assignment number in [model.ts](src/platform/model.ts) and its placement in [QuestMap.tsx](src/platform/QuestMap.tsx).
+2. **Write the briefing** in [briefings.ts](src/platform/briefings.ts). Include objectives, a worked example with separate parameters and knowledge checks. Reuse a widget in [Instruments.tsx](src/platform/Instruments.tsx) or extend the demo types and registry. Use [useBench](src/platform/useBench.ts) to preserve interactive state across navigation.
+3. **Configure the experiment.** Set public inputs, allowed blocks, helpers, hints, mastery criteria and completion findings. Register new transformations in [operations.ts](src/platform/operations.ts). Keep block names and port IDs stable for saved circuits.
+4. **Build the starter graph and verifier.** Use `make()` and named wire handles in the `initial` factory. Introductory assignments use `validation` to check the result, required operation and contributing sources. The archive uses its own verification strategy.
+5. **Connect the illustrations** in [Art.tsx](src/platform/Art.tsx) and [Academy.tsx](src/platform/Academy.tsx). See the [plate ordering](docs/ART.md) before choosing an index.
+6. **Test the assignment** with accepted and rejected circuits in [journey.test.mjs](tests/journey.test.mjs). Check replay, imports and reward claims, then run the build and full test suite.
