@@ -1,0 +1,305 @@
+.society {
+  --deep: var(--frost);
+  --panel: var(--paper);
+  --teal: var(--cobalt);
+  --blue: var(--cobalt);
+  --violet: var(--midnight);
+  --heading: var(--serif);
+}
+.engraving {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.veil-bar {
+  background: var(--bg);
+  border-bottom: 1px solid var(--accent);
+}
+.veil-wordmark {
+  font: 400 27px/1 var(--serif);
+  letter-spacing: -0.018em;
+  color: var(--accent);
+}
+.society :is(h1, h2, h3) {
+  font-weight: 400;
+  color: var(--accent);
+  letter-spacing: -0.018em;
+}
+.society h1 {
+  font-size: clamp(42px, 5vw, 74px);
+  line-height: 1;
+}
+.society button:not(:disabled):hover {
+  color: var(--accent);
+  background: var(--raised);
+}
+.society button.veil-primary:not(:disabled):hover {
+  color: var(--paper);
+  background: var(--midnight);
+}
+.society .veil-secondary,
+.society .veil-locked {
+  border-color: var(--accent);
+  background: transparent;
+  color: var(--accent);
+}
+.society progress,
+.society progress::-webkit-progress-bar {
+  background: var(--divider);
+}
+.veil-avatar {
+  background-image: url(/art/portraits.jpg);
+  border-radius: 0;
+}
+.atlas-panel,
+.atlas-brief {
+  border-color: var(--line);
+}
+.atlas-toolbar,
+.atlas-controls {
+  border-top: 1px solid var(--accent);
+}
+.veil-viewport,
+.atlas-reference,
+.atlas-point {
+  background: var(--paper);
+}
+.atlas-reference,
+.atlas-zone {
+  color: var(--mist);
+}
+.atlas-point {
+  --signal: var(--mist);
+  box-shadow: 0 0 0 5px var(--paper);
+}
+.atlas-point:is(.available, .in-progress, .completed, .mastered) {
+  --signal: var(--cobalt);
+}
+.atlas-point .probe {
+  background: var(--paper);
+}
+.atlas-point[aria-pressed="true"] .probe,
+.atlas-point:hover .probe {
+  color: var(--paper);
+  background: var(--cobalt);
+}
+.atlas-point.station {
+  width: var(--room-size);
+  height: var(--room-size);
+  outline: none;
+  border: none;
+  box-shadow: none;
+  background: none;
+}
+.atlas-point.station:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.station .scene {
+  position: absolute;
+  inset: 3%;
+}
+.station.locked:not(:hover, :focus, [aria-pressed="true"]) .scene {
+  opacity: 0.65;
+}
+.station .probe {
+  position: absolute;
+  right: 0;
+  bottom: 4%;
+  width: 26px;
+  height: 26px;
+}
+.station.reverse .probe {
+  left: 0;
+  right: auto;
+}
+.station .probe svg {
+  width: 15px;
+}
+.station .atlas-caption {
+  left: calc(100% + 12px);
+}
+.station.reverse .atlas-caption {
+  left: auto;
+  right: calc(100% + 12px);
+}
+.atlas-point.station:before {
+  display: none;
+}
+.atlas-caption strong {
+  font: 400 24px/1.08 var(--serif);
+}
+.society button.atlas-point:hover {
+  background: transparent;
+}
+.atlas-jump button[aria-pressed="true"] {
+  background: var(--frost);
+  border-color: var(--cobalt);
+}
+.atlas-plate {
+  background: var(--midnight);
+}
+.atlas-plate small,
+.atlas-plate:before,
+.atlas-plate:after {
+  color: var(--periwinkle);
+}
+.atlas-plate .veil-relic {
+  width: 174px;
+  height: 174px;
+}
+.atlas-notes h2 {
+  font-size: clamp(32px, 2.7vw, 43px);
+}
+.atlas-meta {
+  line-height: 1.6;
+}
+.chapter-figure {
+  width: clamp(155px, 16vw, 210px);
+  flex: none;
+}
+.brief-title {
+  border-color: var(--accent);
+  gap: 24px;
+}
+.society .brief-copy h2 {
+  font-size: clamp(33px, 3.2vw, 44px);
+}
+.society .brief-copy p {
+  color: var(--ink);
+}
+.brief-rail button[aria-current="location"] {
+  background: var(--frost);
+}
+.society .brief h3 {
+  font-size: 27px;
+}
+.brief-copy details {
+  border: var(--hairline);
+}
+.brief-copy :is(details, .brief-formula, .instrument) {
+  border-radius: 0;
+}
+@media (max-width: 780px) {
+  .chapter-figure {
+    display: none;
+  }
+  .veil-wordmark {
+    font-size: 23px;
+  }
+  .atlas-caption strong {
+    font-size: 20px;
+  }
+}
+@media (max-width: 620px) {
+  .atlas-point.station {
+    width: 80px;
+    height: 80px;
+  }
+  .station .probe {
+    width: 21px;
+    height: 21px;
+  }
+  .station .atlas-caption {
+    left: calc(100% + 7px);
+    max-width: 45vw;
+  }
+}
+.motif-location .engraving {
+  max-height: 103px;
+}
+.veil-portal {
+  background: var(--midnight);
+  color: var(--paper);
+}
+.signal-lab {
+  width: min(100%, 73vh);
+  aspect-ratio: 1;
+}
+.plate-rail,
+.plate-rail b {
+  color: var(--paper);
+}
+.veil-enrol .veil-wordmark {
+  font-size: 32px;
+}
+.veil-welcome h1 {
+  font: 400 clamp(43px, 4.2vw, 70px)/1 var(--serif);
+}
+.veil-welcome input {
+  border: 1px solid var(--periwinkle);
+  background: transparent;
+  border-radius: 0;
+}
+.veil-portraits svg.lucide {
+  color: var(--paper);
+}
+.veil-person {
+  border-radius: 0;
+  border-color: var(--cobalt);
+}
+.id-strip {
+  color: var(--paper);
+  background: var(--midnight);
+  --accent: var(--paper);
+}
+.veil-person h1 {
+  font-size: clamp(35px, 4.3vw, 61px);
+}
+.veil-record h2 {
+  font-size: 40px;
+}
+.veil-record h3 {
+  font-size: 26px;
+}
+.veil-powers code {
+  background: var(--frost);
+  border-radius: 0;
+}
+.veil-object.unclaimed .veil-relic {
+  filter: none;
+  opacity: 0.65;
+}
+.veil-award.unclaimed {
+  filter: none;
+  color: var(--muted);
+  opacity: 1;
+}
+
+.report-award {
+  border: 1px solid var(--divider);
+  border-top: 2px solid var(--cobalt);
+  background: var(--grid);
+  background-size: 24px 24px;
+}
+.society .brief-check p.correct {
+  color: var(--green);
+}
+.society .brief-check p.retry {
+  color: var(--amber);
+}
+.society :is(input, select, button, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.society .veil-tab[aria-current] {
+  color: var(--cobalt);
+}
+.society .veil-wordmark:hover {
+  background: transparent !important;
+}
+@media (max-width: 780px) {
+  .signal-lab {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .signal-lab canvas {
+    object-fit: cover;
+    object-position: 50% 52%;
+  }
+  .veil-enrol .veil-wordmark {
+    font-size: 26px;
+  }
+}

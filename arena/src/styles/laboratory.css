@@ -1,0 +1,553 @@
+/* Common panel geometry stays in style.css. These are the calibrated lab surfaces. */
+#root > nav {
+  background: var(--panel);
+  padding-inline: 18px;
+  gap: 10px;
+  height: 62px;
+}
+#root > nav .brand {
+  font-family: var(--heading);
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+#root > nav strong {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font: 550 15px var(--heading);
+  color: var(--ink);
+}
+#root > nav label {
+  background: #a5b2e411;
+  color: var(--teal);
+  border-radius: 2px;
+  font: 11px var(--mono);
+}
+#root > nav button:not(.primary, .run) {
+  color: var(--muted);
+}
+#root > nav button:hover:not(.primary, .run) {
+  color: var(--ink);
+}
+#root > nav .run,
+.execute {
+  background: var(--raised);
+  border: 1px solid #aab2df;
+  color: var(--ink);
+  border-radius: 4px;
+}
+#root > nav .run:hover,
+.execute:hover {
+  background: #dce2ff;
+}
+#root > section {
+  background: var(--bg);
+}
+.side {
+  background: var(--panel);
+}
+.side .tabs,
+.right > header {
+  height: 49px;
+  background: var(--panel);
+  font-size: 13px;
+}
+.tabs .active {
+  box-shadow: inset 0 -2px var(--accent);
+  color: var(--accent);
+}
+.right > header > svg {
+  color: var(--accent);
+}
+.left article,
+.right article {
+  padding: 17px 18px;
+  color: var(--ink);
+}
+.side article p {
+  line-height: 1.58;
+  font: 400 13.5px/1.58 var(--sans);
+  color: var(--muted);
+}
+.left article h2 {
+  font: 550 23px/1.17 var(--heading);
+  margin: 8px 0 14px;
+  color: var(--ink);
+}
+.side article small,
+.console b,
+.card .out small {
+  font: 500 10.5px/1.5 var(--mono);
+  letter-spacing: 0.075em;
+}
+.left article small:first-child,
+.right article header svg {
+  color: var(--accent);
+}
+.side article small {
+  margin-bottom: 10px;
+}
+.side article footer {
+  font-size: 13px;
+  background: var(--deep);
+  padding: 9px 10px;
+  border-radius: 3px;
+  margin: 4px 0;
+}
+.side article footer code {
+  font: 13px var(--mono);
+}
+.left article p.warn,
+.details .warn {
+  color: var(--amber);
+  background: #fbf1dc;
+  border-left: 2px solid #c1ccf490;
+  padding: 10px 12px;
+}
+.side .hint {
+  background: var(--panel);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.side .hint svg:first-child {
+  color: var(--amber);
+}
+.left article .run,
+.dialog > button:not(.primary) {
+  background: var(--raised);
+  border-color: var(--line);
+}
+.group,
+.group .item {
+  font-size: 13px;
+}
+.group .item {
+  border-radius: 3px;
+}
+.group .item:hover {
+  background: #dce2ff;
+}
+.group .item b,
+.details b {
+  border-radius: 3px;
+}
+.search,
+.side input,
+.side select,
+.dialog input {
+  background: var(--deep);
+  border-radius: 3px;
+  border-color: var(--line);
+}
+.details article header strong {
+  font: 550 17px var(--heading);
+  margin-bottom: 3px;
+}
+.details article header > div > div {
+  font: 11px var(--mono);
+}
+.details .formula,
+.details .history {
+  background-color: var(--deep);
+  background-image: var(--grid);
+  background-size: 18px 18px;
+  border: var(--hairline);
+  border-radius: 3px;
+  color: var(--ink);
+  padding: 14px 8px;
+}
+.details .history {
+  color: var(--teal);
+  padding: 9px 10px;
+}
+.details .bars,
+.card .bars {
+  background-color: var(--deep);
+  background-image: repeating-linear-gradient(
+    0deg,
+    #2335d814 0 1px,
+    transparent 1px 25%
+  );
+  border-color: #aab2df;
+}
+.details .bars:not(.b0) {
+  background-image: linear-gradient(
+    transparent 49%,
+    var(--mist) 50%,
+    transparent 51%
+  );
+}
+.details .bars.b1 i {
+  background: var(--blue);
+}
+.details .bars.b2 i {
+  background: var(--teal);
+}
+.lab-empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding-top: 34px !important;
+  border: none;
+}
+.lab-empty svg {
+  color: var(--mist);
+  margin-bottom: 22px;
+}
+.lab-empty strong {
+  font: 550 16px var(--heading);
+}
+.lab-empty p {
+  margin: 10px 0;
+  max-width: 200px;
+}
+.tools,
+.react-flow__minimap {
+  background: var(--panel);
+  border: var(--hairline);
+  border-radius: 5px;
+  box-shadow: var(--shadow);
+}
+.tools .on {
+  background: var(--frost);
+  color: var(--accent);
+}
+.tools button {
+  border-radius: 3px;
+  color: var(--muted);
+}
+.tools button:hover {
+  color: var(--ink);
+}
+.card {
+  background: var(--panel);
+  border: 1px solid #aab2df;
+  border-radius: 5px;
+  color: var(--ink);
+  box-shadow:
+    0 4px 9px #10135f16,
+    inset 0 1px 0 #ffffff0d;
+}
+.module-strip {
+  height: 21px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 10px var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--tone);
+  border-top: 3px solid var(--tone);
+  border-radius: 4px 4px 0 0;
+  background: var(--panel);
+}
+.module-strip .vent {
+  flex: 1;
+  height: 5px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--line) 0 2px,
+    transparent 2px 5px
+  );
+}
+.module-strip .led {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: #aab2df;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--deep);
+}
+.card.busy .led {
+  background: var(--amber);
+}
+.card.executed .led {
+  background: var(--teal);
+}
+.card.bad .led {
+  background: var(--error);
+}
+.card header {
+  min-height: 38px;
+  padding: 4px 7px 4px 11px;
+  gap: 8px;
+  background: var(--raised);
+  border-radius: 0;
+  border-bottom: 1px solid #aab2df;
+}
+.card header strong {
+  font: 580 14px/1.22 var(--heading);
+}
+.card header b {
+  padding: 0;
+  width: 20px;
+  height: 22px;
+  background: none;
+  color: var(--tone);
+}
+.card.selected {
+  box-shadow:
+    0 0 0 2px var(--deep),
+    0 0 0 4px var(--accent),
+    0 6px 18px #10135f20;
+  border-color: var(--accent);
+}
+.card.busy {
+  border-color: var(--amber);
+}
+.card.bad,
+.frame.bad {
+  border-color: var(--error);
+}
+.card .port,
+.card .out {
+  height: 41px;
+  padding-inline: 16px;
+  color: var(--ink);
+  font-size: 13px;
+}
+.card .port code {
+  color: var(--ink);
+  font: 13px var(--mono);
+}
+.card .out {
+  background: #f8f9ff;
+  border-radius: 0 0 4px 4px;
+  border-top: var(--hairline);
+}
+.card .out code {
+  color: var(--tone);
+  font: 500 16px var(--mono);
+}
+.card .out small {
+  margin: 0;
+}
+.card [data-signal] {
+  --pin: var(--teal);
+}
+.card [data-signal="State"] {
+  --pin: var(--violet);
+}
+.card [data-signal="Boolean"] {
+  --pin: var(--rose);
+}
+.card [data-signal="Byte"] {
+  --pin: var(--amber);
+}
+.card [data-signal="Text"] {
+  --pin: var(--blue);
+}
+.card [data-signal] .react-flow__handle {
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--panel);
+  box-shadow: 0 0 0 1.5px var(--pin);
+  background: var(--pin);
+}
+.card [data-signal] .target {
+  background: var(--deep);
+  border: 2px solid var(--deep);
+}
+.card [data-signal="Boolean"] .react-flow__handle,
+.card [data-signal="Byte"] .react-flow__handle {
+  border-radius: 2px;
+}
+.card [data-signal="State"] .react-flow__handle {
+  border-style: double;
+  border-width: 4px;
+}
+.card .react-flow__handle.execution {
+  top: 40px;
+}
+.card .branches .execution {
+  top: 50%;
+}
+.frame {
+  --frame: var(--rose);
+  border-radius: 6px;
+  background: #2335d807;
+  border: 1px solid color-mix(in srgb, var(--frame) 64%, var(--deep));
+  color: var(--frame);
+}
+.frame.nested-frame {
+  --frame: var(--blue);
+  background: #2335d807;
+  border-style: dashed;
+}
+.frame.chosen {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px #a5b2e440;
+}
+.frame header {
+  background: color-mix(in srgb, var(--frame) 10%, var(--panel));
+  border-radius: 5px 5px 0 0;
+  font: 550 15px var(--heading);
+  border-bottom: var(--hairline);
+}
+.frame header code {
+  color: var(--ink);
+  font-size: 11px;
+}
+.frame header .mode {
+  color: var(--frame);
+  background: var(--deep);
+  padding: 4px 8px;
+  border-radius: 3px;
+}
+.frame .io {
+  background: var(--panel);
+  color: var(--ink);
+  border-color: var(--line);
+  font: 13px var(--sans);
+}
+.frame .io code,
+.frame .current,
+.frame .next {
+  color: var(--frame);
+}
+.frame .current,
+.frame .next {
+  background: var(--raised);
+  border-color: var(--frame);
+}
+.frame .current .source,
+.frame .next .target,
+.frame .io .react-flow__handle {
+  background: var(--frame);
+  border-color: var(--deep);
+}
+.frame .socket {
+  font: 500 12px var(--sans);
+}
+.frame .dropmsg {
+  color: var(--muted);
+}
+.console {
+  border-top: 1px solid #aab2df;
+  background: var(--deep);
+}
+.console header {
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 12px;
+}
+.console header > svg {
+  color: var(--accent);
+}
+.console header i {
+  background: var(--muted);
+}
+.console header i.logging {
+  background: var(--teal);
+}
+.console footer {
+  font: 12px/1.65 var(--mono);
+}
+.console time {
+  color: var(--mist);
+}
+.console .Error b,
+.console .Error {
+  color: var(--error);
+}
+.console .Result b {
+  color: var(--blue);
+}
+.console .Success b {
+  color: var(--teal);
+}
+.dialog {
+  border: var(--hairline);
+  border-radius: 6px;
+}
+.dialog header {
+  font: 550 19px var(--heading);
+}
+@media (max-width: 1000px) {
+  #root > nav {
+    gap: 5px;
+    padding: 0 10px;
+  }
+  #root > nav strong {
+    font-size: 13px;
+  }
+  #root > nav .lab-id {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  #root > nav {
+    padding: 0 5px;
+    gap: 1px;
+  }
+  #root > nav strong,
+  #root > nav .brand {
+    display: none;
+  }
+  .console footer {
+    font-size: 10px;
+  }
+}
+
+/* Instrument panels */
+#root > nav .brand {
+  font: 400 24px var(--serif);
+  letter-spacing: -0.01em;
+}
+#root > nav {
+  border-bottom: 1px solid var(--periwinkle);
+}
+#root > nav .run {
+  background: var(--frost);
+  border: 1px solid var(--periwinkle);
+  color: var(--midnight);
+}
+#root
+  :is(nav, section, .react-flow__node, .dialog)
+  :is(
+    .card,
+    .module-strip,
+    .loop,
+    button,
+    input,
+    select,
+    .tools,
+    .search,
+    .details,
+    .item,
+    .port,
+    article
+  ) {
+  border-radius: 0;
+}
+.react-flow.light {
+  --xy-background-color: var(--paper);
+  --xy-minimap-background-color: var(--panel);
+  --xy-connectionline-stroke: var(--cobalt);
+  --xy-selection-background-color: #2335d814;
+  --xy-selection-border: 1px solid var(--cobalt);
+}
+.module-strip .led {
+  border-radius: 0;
+}
+.module-sign {
+  font: 14px var(--mono);
+}
+.card.busy .vent {
+  background: none;
+  height: auto;
+  overflow: hidden;
+}
+.card.busy .vent:after {
+  content: "..::++##%%@@";
+  display: block;
+  animation: trace 1s steps(6) infinite;
+}
+@keyframes trace {
+  from {
+    transform: translateX(-80%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
