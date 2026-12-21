@@ -14,7 +14,7 @@ export function seoHead({ origin, path, fullTitle, description, type = 'website'
   return `<title>${esc(fullTitle)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta property="og:site_name" content="${SITE_NAME}"><meta property="og:locale" content="en_US"><meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="${type}"><meta property="og:url" content="${url}">
-<meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="FortHash: cobalt engraving of the Pantheon with the line “Independent Web3 security for smart contracts and protocols”">
+<meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="FortHash: cybersecurity for banks, fintech and Web3">
 ${type === 'article' && published ? `<meta property="article:published_time" content="${published}"><meta property="article:modified_time" content="${modified || published}">` : ''}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@forthash"><meta name="twitter:title" content="${esc(fullTitle)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${image}">
 ${jsonld.map(ld).join('\n')}`;
@@ -26,11 +26,11 @@ export const orgLd = (origin, socialProfiles) => ({
   name: 'FortHash', legalName: 'FORTHASH', url: `${origin}/`,
   logo: { '@type': 'ImageObject', url: `${origin}/logo.png`, width: 800, height: 800 },
   image: `${origin}${OG_IMAGE}`,
-  description: 'Independent Web3 security for smart contracts, protocols, and the infrastructure behind them.',
+  description: 'Independent security for banks, fintech and Web3. Post-quantum readiness, cryptographic review and penetration testing.',
   email: CONTACT_EMAIL,
   sameAs: socialProfiles.map(p => p.href),
   contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: CONTACT_EMAIL, availableLanguage: 'English' }],
-  knowsAbout: ['Smart contract security', 'Smart contract audits', 'DeFi protocol security', 'Web3 infrastructure security', 'Cryptographic review']
+  knowsAbout: ['Post-quantum cryptography', 'Post-quantum readiness', 'Cryptographic review', 'Penetration testing', 'API security', 'Security architecture review', 'Smart contract audits']
 });
 
 export const websiteLd = origin => ({
@@ -52,7 +52,7 @@ export const serviceLd = (origin, s) => ({
   '@context': 'https://schema.org', '@type': 'Service', '@id': `${origin}/services/${s.slug}/#service`,
   name: s.name, serviceType: s.name, description: `${s.description} ${s.summary}`,
   url: `${origin}/services/${s.slug}/`, provider: { '@id': `${origin}/#organization` },
-  areaServed: 'Worldwide', audience: { '@type': 'Audience', audienceType: 'Web3 teams' }
+  areaServed: 'Worldwide', audience: { '@type': 'Audience', audienceType: 'Banks, fintech and Web3 teams' }
 });
 
 export const articleLd = (origin, g, { published, modified }) => ({
@@ -73,23 +73,27 @@ export const robotsTxt = origin => `User-agent: *\nAllow: /\n\nSitemap: ${origin
 export function llmsTxt({ origin, services, guides }) {
   return `# FortHash
 
-> FortHash is an independent Web3 security firm. We review smart contracts, protocols, and the infrastructure behind them, and document every finding with evidence, impact, and remediation guidance that engineers can reproduce. Fixes are re-reviewed against the original findings.
+> FortHash is an independent cybersecurity firm for systems that move money: banks and financial institutions, fintech and payments, and Web3. It focuses on post-quantum cryptography, cryptographic review and penetration testing, documents every finding with evidence and impact, and can stay to help engineers fix and verify what it finds.
 
 Contact: ${CONTACT_EMAIL}
 
 ## Services
-${services.map(s => `- [${s.name}](${origin}/services/${s.slug}/): ${s.description} ${s.summary}`).join('\n')}
+${services.map(s => `- [${s.name}](${origin}/services/${s.slug}/): ${s.description}`).join('\n')}
+
+## Industries
+- [Industries](${origin}/industries/): Banks and financial institutions, fintech and payments, Web3 and digital assets.
 
 ## How we work
-- [Services overview](${origin}/services/): The four review types and how an engagement runs (scope, examine, report, verify).
-- [Example security assessment](${origin}/work/assessment-example/): A clearly labeled fictional assessment showing scope, a reproducible finding, and a remediation plan.
+- [Approach](${origin}/approach/): Outcomes, the five-step engagement, ways to engage and severity ratings.
+- [Example security assessment](${origin}/work/assessment-example/): A clearly labelled fictional assessment showing scope, a reproducible finding and a remediation plan.
 - [Sample audit report (PDF)](${origin}/reports/forthash-sample-audit-report.pdf): Fictional engagement and findings that show the report format.
 
 ## Research
 ${guides.map(g => `- [${g.title}](${origin}/research/${g.slug}/): ${g.summary}`).join('\n')}
 
 ## Company
-- [About FortHash](${origin}/about/): Approach and principles.
-- [Request an audit](${origin}/contact/): Share the code or system in scope to start a review enquiry.
+- [About FortHash](${origin}/about/): Story, principles, leadership and offices.
+- [Work](${origin}/work/): Systems the team built and secured ($13B+ transacted).
+- [Request a review](${origin}/contact/): Share the system in scope to start an enquiry.
 `;
 }

@@ -93,7 +93,7 @@
     form.addEventListener('submit', e => {
       e.preventDefault(); if (!form.reportValidity()) return;
       const d = new FormData(form), f = k => String(d.get(k) || '').trim();
-      const body = `Hi FORTHASH,\n\nI’d like to discuss a security review.\n\nProject: ${f('project')}\nContact email: ${f('email')}\nReview type: ${f('service')}\nChain: ${f('chain') || 'To be discussed'}\nTarget timeline: ${f('timeline') || 'To be discussed'}\nRepository / website: ${f('repository') || 'To be shared'}\n\nProject details:\n${f('details') || 'Let’s discuss the scope.'}\n\nThank you.`;
+      const body = `Hi FORTHASH,\n\nI’d like to discuss a security review.\n\nOrganisation: ${f('project')}\nContact email: ${f('email')}\nReview type: ${f('service')}\nIndustry: ${f('industry') || 'To be discussed'}\nTarget timeline: ${f('timeline') || 'To be discussed'}\nWebsite / repository: ${f('repository') || 'To be shared'}\n\nProject details:\n${f('details') || 'Let’s discuss the scope.'}\n\nThank you.`;
       draft.value = body;
       document.getElementById('open-enquiry').href = `mailto:inquire@forthash.com?subject=${encodeURIComponent('Security review enquiry — ' + f('project'))}&body=${encodeURIComponent(body)}`;
       form.hidden = true; result.hidden = false; status.textContent = ''; document.getElementById('enquiry-title').focus();
