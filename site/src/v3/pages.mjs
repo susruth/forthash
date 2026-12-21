@@ -1,19 +1,21 @@
+import { picture, grayUrl, SIZES } from './img.mjs';
 // FortHash v3 "Cobalt" inner pages. Same language as the landing page: gradient hero, serif/italic headings,
 // hairline rules, square corners, engraving art, cobalt reveal blocks.
 import { esc, arrow, btn, link, hero, closing, doc } from './shell.mjs';
+import { orgLd, breadcrumbLd, faqLd, serviceLd, articleLd } from './seo.mjs';
 
 const engraving = { 'smart-contract-audits': 'pantheon', 'protocol-security': 'colosseum', 'web3-infrastructure': 'portunus', 'cryptographic-review': 'jove' };
 const guideArt = ['colosseum', 'portunus'];
 const chips = a => a.map(t => `<span class="chip">${esc(t)}</span>`).join('');
 
 const serviceCards = services => `<div class="cards4">${services.map(s => `<a class="post rv" href="/services/${s.slug}/">
-    <div class="thumb"><img data-par=".07" src="/brand/Imagery/engravings/${engraving[s.slug]}-cobalt.jpg" alt="" width="1200" height="860"></div>
+    <div class="thumb">${picture(engraving[s.slug], 'cobalt', {par:'.07', w:1200, h:860})}</div>
     <div class="body"><div class="meta mono"><span>${s.number}</span><span>${esc(s.short)}</span></div><h3>${esc(s.name)}</h3><div class="rev"><div><p>${esc(s.summary)}</p><div class="tagrow">${chips(s.tags)}</div></div></div></div>
   </a>`).join('')}</div>`;
 
 
 const serviceDetail = services => services.map(s => `<article class="svc rv" id="${s.slug}">
-  <a class="svc-art" href="/services/${s.slug}/" tabindex="-1" aria-hidden="true"><img data-par=".05" src="/brand/Imagery/engravings/${engraving[s.slug]}-cobalt.jpg" alt="" width="1200" height="860"></a>
+  <a class="svc-art" href="/services/${s.slug}/" tabindex="-1" aria-hidden="true">${picture(engraving[s.slug], 'cobalt', {par:'.05', w:1200, h:860, sizes:SIZES.art})}</a>
   <div class="svc-copy">
     <span class="svc-n">${s.number}</span>
     <h3>${esc(s.name)}</h3>
@@ -26,7 +28,7 @@ const serviceDetail = services => services.map(s => `<article class="svc rv" id=
   </div>
 </article>`).join('');
 
-const faq = (title, entries, kicker = 'Questions') => `<section class="sec"><div class="wrap faq-in">
+export const faq = (title, entries, kicker = 'Questions') => `<section class="sec"><div class="wrap faq-in">
   <div class="rv"><h2 data-par="-.05">${title}</h2></div>
   <div class="faq">${entries.map(([q, a]) => `<details class="rv"><summary>${esc(q)}<i aria-hidden="true"></i></summary><p>${esc(a)}</p></details>`).join('')}</div>
 </div></section>`;
@@ -39,14 +41,16 @@ const steps = stages => `<section class="sec" id="process"><div class="wrap proc
 const nodes = labels => `<div class="nodes" role="list">${labels.map(l => `<div class="node" role="listitem">${esc(l)}</div>`).join('')}</div>`;
 
 /* ---------------- /services/ ---------------- */
+const hubFaqs = [
+      ['When should we start?', 'Start the conversation during release planning. A code review works best with a stable snapshot and time reserved for remediation.'],
+      ['What should we share?', 'Your repository or code snapshot, architecture, components in scope, and target timeline. Describe private code first so we can agree access.'],
+      ['How is the engagement priced?', 'Scope and timing determine the proposal. Share your project details so we can agree the review boundaries before estimating.']];
+
 function services_(c) {
   return hero({ h1: 'Security reviews<br><em>for Web3 teams.</em>', lede: 'Choose the review that fits your code, architecture, and release.', actions: btn('Request an audit', '/contact/') + link('Help me define my scope', '/contact/?service=Help%20defining%20the%20scope') })
     + `<section class="sec" id="review"><div class="wrap"><div class="sec-head rv"><h2 data-par="-.05">Four ways we test <em>what you build.</em></h2></div>${serviceDetail(c.services)}</div></section>`
     + steps(c.stages)
-    + faq('Planning <em>your audit.</em>', [
-      ['When should we start?', 'Start the conversation during release planning. A code review works best with a stable snapshot and time reserved for remediation.'],
-      ['What should we share?', 'Your repository or code snapshot, architecture, components in scope, and target timeline. Describe private code first so we can agree access.'],
-      ['How is the engagement priced?', 'Scope and timing determine the proposal. Share your project details so we can agree the review boundaries before estimating.']])
+    + faq('Planning <em>your audit.</em>', hubFaqs)
     + closing();
 }
 
@@ -87,7 +91,7 @@ function work_(c) {
   const sr = c.sampleReport;
   return hero({ h1: 'Example security<br><em>assessment.</em>', lede: 'Explore the structure of an assessment, from review boundaries to a reproducible finding.', actions: btn('Explore the assessment', '/work/assessment-example/') + `<a class="tlink" href="${esc(sr.pdf)}" target="_blank" rel="noopener">Open the PDF report ${arrow}</a>` })
     + `<section class="sec sample"><div class="wrap"><div class="feature rv">
-    <div class="f-art"><img data-par=".08" src="/brand/Imagery/engravings/jove-cobalt.jpg" alt="" width="1200" height="940"></div>
+    <div class="f-art">${picture('jove', 'cobalt', {par:'.08', w:1200, h:940, sizes:SIZES.art})}</div>
     <div class="f-copy"><h2 data-par="-.05">Vault authorization <em>review.</em></h2>
     <p>A fictional example showing how scope, evidence, and remediation connect.</p><div class="tags-l">${chips(['Example only', 'Access control', 'Contract review'])}</div>
     <div class="f-cta">${btn('Explore the assessment', '/work/assessment-example/', 'btn-paper')}</div></div></div></div></section>`
@@ -136,7 +140,7 @@ function report_(c) {
 function research_(c) {
   return hero({ h1: 'Security research<br><em>and guides.</em>', lede: 'Practical guides to review readiness and protocol testing.' })
     + `<section class="sec"><div class="wrap"><div class="cards2">${c.guides.map((g, i) => `<a class="post wide rv" href="/research/${g.slug}/">
-    <div class="thumb"><img data-par=".06" src="/brand/Imagery/engravings/${guideArt[i % 2]}-cobalt.jpg" alt="" width="1200" height="860"></div>
+    <div class="thumb">${picture(guideArt[i % 2], 'cobalt', {par:'.06', w:1200, h:860})}</div>
     <div class="body"><div class="meta mono"><span>${esc(g.category)}</span><span>${esc(g.time)} read</span></div><h3>${esc(g.title)}</h3><p>${esc(g.summary)}</p></div></a>`).join('')}</div></div></section>`
     + closing();
 }
@@ -152,7 +156,7 @@ function guide_(c, g) {
     <div class="refs rv"><b class="mono">Further reading</b>${g.references.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} <i>↗</i></a>`).join('')}</div>
   </article>
 </div></section>`
-    + `<section class="sec next"><div class="wrap"><div class="sec-head row rv"><div><h2 data-par="-.05">Next <em>guide.</em></h2></div>${link('All research', '/research/')}</div><div class="cards2">${next.map(x => { const i = c.guides.indexOf(x); return `<a class="post wide rv" href="/research/${x.slug}/"><div class="thumb"><img data-par=".06" src="/brand/Imagery/engravings/${guideArt[i % 2]}-cobalt.jpg" alt="" width="1200" height="860"></div><div class="body"><div class="meta mono"><span>${esc(x.category)}</span><span>${esc(x.time)} read</span></div><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p></div></a>`; }).join('')}</div></div></section>`
+    + `<section class="sec next"><div class="wrap"><div class="sec-head row rv"><div><h2 data-par="-.05">Next <em>guide.</em></h2></div>${link('All research', '/research/')}</div><div class="cards2">${next.map(x => { const i = c.guides.indexOf(x); return `<a class="post wide rv" href="/research/${x.slug}/"><div class="thumb">${picture(guideArt[i % 2], 'cobalt', {par:'.06', w:1200, h:860})}</div><div class="body"><div class="meta mono"><span>${esc(x.category)}</span><span>${esc(x.time)} read</span></div><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p></div></a>`; }).join('')}</div></div></section>`
     + closing();
 }
 
@@ -207,17 +211,26 @@ function privacy_() {
 }
 
 export function renderInner(ctx) {
-  const { path, services, guides } = ctx;
-  let body;
-  if (path === '/services/') body = services_(ctx);
-  else if (path.startsWith('/services/')) body = service_(ctx, services.find(s => path === `/services/${s.slug}/`));
-  else if (path === '/work/') body = work_(ctx);
-  else if (path === '/work/assessment-example/') body = report_(ctx);
-  else if (path === '/research/') body = research_(ctx);
-  else if (path.startsWith('/research/')) body = guide_(ctx, guides.find(g => path === `/research/${g.slug}/`));
-  else if (path === '/about/') body = about_(ctx);
-  else if (path === '/contact/') body = contact_(ctx);
-  else if (path === '/privacy/') body = privacy_(ctx);
+  const { path, services, guides, origin } = ctx;
+  let body, jsonld = [], type = 'website';
+  const crumbs = trail => breadcrumbLd(origin, [['Home', '/'], ...trail]);
+  if (path === '/services/') { body = services_(ctx); jsonld = [crumbs([['Services', path]]), faqLd(hubFaqs)]; }
+  else if (path.startsWith('/services/')) {
+    const s = services.find(x => path === `/services/${x.slug}/`);
+    body = service_(ctx, s);
+    jsonld = [crumbs([['Services', '/services/'], [s.name, path]]), serviceLd(origin, s), faqLd(s.faqs)];
+  }
+  else if (path === '/work/') { body = work_(ctx); jsonld = [crumbs([['Work', path]])]; }
+  else if (path === '/work/assessment-example/') { body = report_(ctx); jsonld = [crumbs([['Work', '/work/'], ['Example assessment', path]])]; }
+  else if (path === '/research/') { body = research_(ctx); jsonld = [crumbs([['Research', path]])]; }
+  else if (path.startsWith('/research/')) {
+    const g = guides.find(x => path === `/research/${x.slug}/`);
+    body = guide_(ctx, g); type = 'article';
+    jsonld = [crumbs([['Research', '/research/'], [g.title, path]]), articleLd(origin, g, ctx.dates)];
+  }
+  else if (path === '/about/') { body = about_(ctx); jsonld = [crumbs([['About', path]]), orgLd(origin, ctx.socialProfiles)]; }
+  else if (path === '/contact/') { body = contact_(ctx); jsonld = [crumbs([['Request an audit', path]])]; }
+  else if (path === '/privacy/') { body = privacy_(ctx); jsonld = [crumbs([['Privacy', path]])]; }
   else return null;
-  return doc({ path, title: ctx.title, description: ctx.description, origin: ctx.origin, body, socialProfiles: ctx.socialProfiles });
+  return doc({ path, title: ctx.title, description: ctx.description, origin, body, socialProfiles: ctx.socialProfiles, jsonld, type, published: ctx.dates?.published, modified: ctx.dates?.modified });
 }

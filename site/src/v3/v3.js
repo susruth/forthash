@@ -68,9 +68,9 @@
 
   // hero copy lands as the sky band lifts (hash-sky fires fhsky:reveal at 1.15 s); fallback if JS libs fail
   const hero = document.querySelector('.hero'), sky = hero && hero.querySelector('canvas');
-  const reveal = () => { hdr.classList.add('on'); setTimeout(() => document.documentElement.classList.remove('intro'), 450); if (hero) hero.querySelectorAll('.rv').forEach((el, i) => { el.style.setProperty('--d', i * 140 + 'ms'); el.classList.add('in'); }); };
-  if (sky) sky.addEventListener('fhsky:reveal', reveal, { once: true });
-  setTimeout(reveal, 3200); setTimeout(() => document.documentElement.classList.remove('intro'), 4500);
+  const reveal = () => { hdr.classList.add('on'); document.documentElement.classList.remove('intro'); if (hero) hero.querySelectorAll('.rv').forEach((el, i) => { el.style.setProperty('--d', i * 90 + 'ms'); el.classList.add('in'); }); };
+  // seamless: the page is already in place (sky is painted from the first frame); copy just settles in on the next frame
+  requestAnimationFrame(() => requestAnimationFrame(reveal));
   pars = [...document.querySelectorAll('[data-par]')]; heroEl = hero; if (!reduce) queue();
 
   FH.reveal = reveal;

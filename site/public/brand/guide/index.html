@@ -3,23 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FortHash — Brand Guide v3 (Cobalt)</title>
+<title>FortHash — Brand Guide v4 (Cobalt, sans-led)</title>
 <link rel="icon" href="../Digital/favicon.svg">
 <style>
-@font-face{font-family:"Instrument Serif";src:url("../Fonts/InstrumentSerif-Regular.ttf");font-style:normal}
-@font-face{font-family:"Instrument Serif";src:url("../Fonts/InstrumentSerif-Italic.ttf");font-style:italic}
 @font-face{font-family:"Instrument Sans";src:url("../Fonts/InstrumentSans.ttf");font-weight:400 700}
 @font-face{font-family:"JetBrains Mono";src:url("../Fonts/JetBrainsMono.ttf");font-weight:100 800}
-:root{--cobalt:#2335D8;--midnight:#10135F;--paper:#F6F4EE;--frost:#E4E8FA;--peri:#8F9CEF;--ink:#0A0B2E;--mist:#5F648F;--parch:#F1E6CC;--rule:#CBD0EE;
---serif:"Instrument Serif","Times New Roman",serif;--sans:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+:root{--cobalt:#2335D8;--midnight:#10135F;--paper:#F7F8FA;--frost:#E4E8FA;--peri:#8F9CEF;--ink:#0A0B2E;--mist:#5F648F;--parch:#F1E6CC;--rule:#CBD0EE;
+--display:"Instrument Sans",system-ui,sans-serif;--sans:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
 *{box-sizing:border-box;margin:0}
 body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 .wrap{max-width:1240px;margin:0 auto;padding:0 40px}
 .mono{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mist)}
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1}
-h2{font-size:clamp(44px,6vw,84px);color:var(--cobalt);letter-spacing:-.01em}
-h3{font-size:30px;color:var(--cobalt)}
-p.lede{font-family:var(--serif);font-size:28px;line-height:1.25;max-width:30em}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.02;letter-spacing:-.035em}
+h2{font-size:clamp(36px,4.8vw,68px);color:var(--cobalt)}
+h3{font-size:26px;color:var(--cobalt)}
+p.lede{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.35;letter-spacing:-.01em;max-width:30em}
 p{max-width:40em}
 section{border-top:1px solid var(--rule);padding:96px 0}
 .head{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-bottom:56px}
@@ -32,19 +30,19 @@ section{border-top:1px solid var(--rule);padding:96px 0}
 .hero{background:var(--cobalt);color:var(--paper);padding:28px 0 0;position:relative;overflow:hidden}
 .hero .bar{display:flex;justify-content:space-between;align-items:center;padding-bottom:120px}
 .hero .bar .mono,.hero .sub .mono{color:var(--frost)}
-.hero h1{font-size:clamp(64px,11vw,168px);letter-spacing:-.02em;max-width:9em;position:relative;z-index:1}
+.hero h1{font-size:clamp(52px,8.6vw,132px);letter-spacing:-.045em;line-height:.95;max-width:9em;position:relative;z-index:1}
 .hero h1 em{color:var(--parch)}
 .hero .sub{display:flex;justify-content:space-between;align-items:end;gap:40px;padding:48px 0 0}
-.hero .sub p{font-family:var(--serif);font-size:26px;line-height:1.25;color:#fff;max-width:22em}
+.hero .sub p{font-family:var(--display);font-size:22px;line-height:1.35;letter-spacing:-.01em;color:#fff;max-width:22em}
 .hero canvas.scene{display:block;width:100%;height:520px;margin-top:40px}
 /* swatches */
 .sw{height:200px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
-.sw b{font:400 28px var(--serif)}.sw span{font:500 12px var(--mono);letter-spacing:.06em}
+.sw b{font:600 22px var(--display);letter-spacing:-.02em}.sw span{font:500 12px var(--mono);letter-spacing:.06em}
 .ratio{display:flex;height:64px;margin-top:40px}.ratio div{display:flex;align-items:end;padding:8px 10px}
 /* type */
 .spec{border-top:1px solid var(--rule);padding:28px 0;display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:baseline}
-.d1{font:400 clamp(56px,9vw,128px)/.95 var(--serif);color:var(--cobalt);letter-spacing:-.02em}
-.d2{font:400 56px/1 var(--serif);color:var(--cobalt)}
+.d1{font:600 clamp(44.8px,7.2vw,102.4px)/0.99 var(--display);color:var(--cobalt);letter-spacing:-.02em;letter-spacing:-.03em}
+.d2{font:600 44.8px/1.04 var(--display);color:var(--cobalt);letter-spacing:-.03em}
 
 /* dither */
 canvas{display:block;width:100%}
@@ -66,20 +64,20 @@ pre{background:var(--midnight);color:var(--frost);font:400 13px/1.6 var(--mono);
 .post:hover .thumb img{transform:scale(1.04)}
 .post{display:flex;flex-direction:column;background:#fff;border:1px solid var(--rule);text-decoration:none;color:inherit}
 .post .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:14px;flex:1}
-.post h4{font:400 30px/1.05 var(--serif);color:var(--ink)}
+.post h4{font:600 24px/1.09 var(--display);color:var(--ink);letter-spacing:-.03em}
 .post .meta{display:flex;justify-content:space-between}
 .post.rev{background:var(--cobalt);border-color:var(--cobalt)}.post.rev h4{color:#fff}.post.rev .meta{color:var(--frost)}.post.rev .thumb{border-color:var(--cobalt)}
 .thumb .mix{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 85%);mask-image:linear-gradient(90deg,transparent 30%,#000 85%)}
 .feature{display:grid;grid-template-columns:1.25fr 1fr;background:var(--cobalt);color:var(--paper)}
 .feature .thumb{aspect-ratio:auto;min-height:420px;border:0}
 .feature .body{padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
-.feature h4{font:400 clamp(36px,4vw,56px)/1 var(--serif);color:#fff}
+.feature h4{font:600 clamp(28.8px,3.2vw,44.8px)/1.04 var(--display);color:#fff;letter-spacing:-.03em}
 @media(max-width:860px){.feature{grid-template-columns:1fr}}
 /* sky */
 .sky{position:relative;aspect-ratio:16/10;overflow:hidden;background:#02030F}
 .sky canvas{width:100%;height:100%;display:block;image-rendering:auto}
 .sky .over{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-.sky .over h3{font:400 clamp(40px,7vw,104px)/.95 var(--serif);color:var(--ink);opacity:0;transform:translateY(24px);transition:opacity 700ms cubic-bezier(.2,0,0,1),transform 700ms cubic-bezier(.2,0,0,1);text-align:center}
+.sky .over h3{font:600 clamp(32px,5.6vw,83.2px)/0.99 var(--display);color:var(--ink);opacity:0;transform:translateY(24px);transition:opacity 700ms cubic-bezier(.2,0,0,1),transform 700ms cubic-bezier(.2,0,0,1);text-align:center;letter-spacing:-.03em}
 .sky.shown .over h3{opacity:1;transform:none}
 .strip6{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
 .strip6 canvas{width:100%;aspect-ratio:16/10;display:block}
@@ -89,33 +87,35 @@ pre{background:var(--midnight);color:var(--frost);font:400 13px/1.6 var(--mono);
 .comp canvas{position:absolute;inset:0;width:100%;height:100%}
 .comp .logo{position:absolute;left:32px;top:28px;height:38px}
 .comp .txt{opacity:0;transform:translateY(20px);transition:opacity 800ms cubic-bezier(.2,0,0,1),transform 800ms cubic-bezier(.2,0,0,1);position:absolute;left:0;right:0;bottom:11%;text-align:center;padding:0 24px}
-.comp h3{font:400 clamp(40px,7.4vw,112px)/.95 var(--serif);color:var(--ink);letter-spacing:-.02em}
+.comp h3{font:600 clamp(32px,5.9vw,89.6px)/0.99 var(--display);color:var(--ink);letter-spacing:-.02em;letter-spacing:-.03em}
 .comp p{margin-left:auto;margin-right:auto;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mist);margin-top:18px}
 .div-a{background:var(--paper);padding:72px 40px 24px;text-align:center}
-.div-a h4{font:400 56px/1 var(--serif);color:var(--cobalt)}
+.div-a h4{font:600 44.8px/1.04 var(--display);color:var(--cobalt);letter-spacing:-.03em}
 .div-band{height:300px;position:relative}.div-band canvas{position:absolute;inset:0;width:100%;height:100%}
 .div-b{background:#02030F;color:var(--paper);padding:24px 40px 72px;text-align:center}
-.div-b h4{font:400 56px/1 var(--serif)}
+.div-b h4{font:600 44.8px/1.04 var(--display);letter-spacing:-.03em}
 .comp.shown .txt{opacity:1;transform:none}
 /* components */
 .btn{display:inline-flex;align-items:center;gap:14px;background:var(--cobalt);color:var(--paper);font:500 15px var(--sans);padding:0 0 0 20px;height:48px;text-decoration:none}
 .btn i{display:grid;place-items:center;width:48px;height:48px;background:var(--paper);color:var(--cobalt);font-style:normal;border:1px solid var(--cobalt);margin-left:6px}
 .btn.ghost{background:none;color:var(--cobalt);border:1px solid var(--cobalt);padding:0 20px}
 .card{background:#fff;border:1px solid var(--rule);padding:28px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-.card h4{font:400 34px/1.05 var(--serif);color:var(--ink)}
+.card h4{font:600 27.2px/1.09 var(--display);color:var(--ink);letter-spacing:-.03em}
 .chip{align-self:flex-start;display:inline-flex;background:var(--frost);color:var(--cobalt);font:500 12px var(--mono);padding:6px 10px;letter-spacing:.06em}
 .dont{position:relative;overflow:hidden;padding:24px}.dont::after{content:"✕";position:absolute;top:12px;right:16px;color:#c0262d;font:600 18px var(--sans)}
 ul.rules{list-style:none;padding:0;display:grid;gap:12px}
 ul.rules li{border-top:1px solid var(--rule);padding-top:12px}
 .footer{background:var(--cobalt);color:var(--paper);padding:80px 0 40px}
 @media(max-width:860px){.head,.spec{grid-template-columns:1fr}.g2,.g3,.g4{grid-template-columns:1fr 1fr}.wrap{padding:0 20px}}
+em{font-style:normal}
+.chg{display:grid;grid-template-columns:200px 1fr 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--rule)}.chg:last-child{border-bottom:1px solid var(--rule)}.chg b{font:600 20px/1.2 var(--display);letter-spacing:-.02em}.chg .old{color:var(--mist);text-decoration:line-through;text-decoration-color:#B9BEDF}.spec .d1,.spec .d2{letter-spacing:-.04em}
 </style>
 </head>
 <body>
 
 <header class="hero">
   <div class="wrap">
-    <div class="bar"><img src="../Logo/Horizontal_Paper.svg" height="44" alt="FORTHASH"><span class="mono">Brand guide · v3 · Cobalt · Draft 0.1</span></div>
+    <div class="bar"><img src="../Logo/Horizontal_Paper.svg" height="44" alt="FORTHASH"><span class="mono">Brand guide · v4 · Cobalt · Sans-led</span></div>
     <h1>Built to <em>hold.</em><br>Proven by hash.</h1>
     <div class="sub">
       <p>A security firm that looks like a monument and verifies like a machine. Classical structure, rendered in hash marks.</p>
@@ -126,12 +126,22 @@ ul.rules li{border-top:1px solid var(--rule);padding-top:12px}
 </header>
 
 <main>
+<section style="padding-top:72px"><div class="wrap">
+  <div class="head"><span class="mono">00 — What changed in v4</span><h2>Cleaner, plainer, same cobalt.</h2></div>
+  <p class="lede" style="margin-bottom:40px">v4 is a refinement, not a redesign. The layout, the engravings, the hash marks and the sky gradient stay. We drop the serif from the interface so the brand reads as a modern security firm first, and a monument second.</p>
+  <div class="chg"><span class="mono">Display type</span><span class="old">Instrument Serif 400, italic emphasis</span><b>Instrument Sans 600, tight tracking, emphasis in Cobalt</b></div>
+  <div class="chg"><span class="mono">Body &amp; labels</span><span class="old">Instrument Sans + serif ledes and list items</span><b>Instrument Sans throughout; JetBrains Mono for labels and data</b></div>
+  <div class="chg"><span class="mono">Paper</span><span class="old">#F6F4EE warm bone</span><b>#F7F8FA neutral near-white</b></div>
+  <div class="chg"><span class="mono">Serif</span><span class="old">Headings, ledes, nav, FAQ, footer links, v3 wordmark</span><b>Nowhere. The brand is sans-only</b></div>
+  <div class="chg"><span class="mono">Logo</span><span class="old">Serif wordmark with hash-seal full stop</span><b>Original cipher mark + bold sans wordmark, in Cobalt, Midnight, Paper, Bone and Obsidian</b></div>
+  <div class="chg"><span class="mono">Unchanged</span><span class="old">—</span><b>Cobalt #2335D8, Midnight, cipher mark, Piranesi engravings, hash dither, sky gradient, square corners, hairline rules</b></div>
+</div></section>
 <section><div class="wrap">
   <div class="head"><span class="mono">01 — Idea</span><h2>Fort + Hash.</h2></div>
   <div class="grid g2">
     <p class="lede">“Forth” means forward. “Fort” is what stands. “Hash” is how you prove it hasn’t changed. FortHash makes systems that stand, and shows the proof.</p>
     <ul class="rules">
-      <li><b>Fort — the permanent.</b> Classical architecture, columns, statues, a serif voice. Things built to last centuries.</li>
+      <li><b>Fort — the permanent.</b> Classical architecture, columns, statues, a plain-spoken voice. Things built to last centuries.</li>
       <li><b>Hash — the verifiable.</b> The # glyph, dithered fields, pixel grids, monospaced digests. The same thing, reduced to bits.</li>
       <li><b>One colour.</b> Everything is printed in a single cobalt ink on paper, the way a banknote, a blueprint or a piece of delftware is.</li>
     </ul>
@@ -139,8 +149,8 @@ ul.rules li{border-top:1px solid var(--rule);padding-top:12px}
 </div></section>
 
 <section><div class="wrap">
-  <div class="head"><span class="mono">02 — Logo</span><h2>One mark, two voices.</h2></div>
-  <p class="lede" style="margin-bottom:48px">The cipher mark stays exactly as it was: the pixel-built F and H, on an 8×8 grid. What changes is the colour, and the new serif wordmark that sits beside it.</p>
+  <div class="head"><span class="mono">02 — Logo</span><h2>One mark, one name.</h2></div>
+  <p class="lede" style="margin-bottom:48px">The cipher mark stays exactly as it was: the pixel-built F and H, on an 8×8 grid. v4 returns to the original lockup: the cipher mark beside a bold sans FORTHASH. The serif wordmark of v3 is retired and archived in Logo/_archive-v3-serif.</p>
   <div class="grid g2">
     <div class="tile pap"><img src="../Logo/Wordmark_Cobalt.svg" width="420" alt="FORTHASH wordmark"><span class="cap mono">Primary wordmark · Cobalt on Paper</span></div>
     <div class="tile cob"><img src="../Logo/Wordmark_Paper.svg" width="420" alt=""><span class="cap mono">Paper on Cobalt</span></div>
@@ -150,8 +160,8 @@ ul.rules li{border-top:1px solid var(--rule);padding-top:12px}
     <div class="tile cob"><img src="../Logo/FH_Cipher_Paper.svg" height="120" alt=""><span class="cap mono">Cipher mark · favicons, avatars, seals</span></div>
   </div>
   <div class="grid g3" style="margin-top:56px">
-    <div><h3>The wordmark</h3><p style="margin-top:12px">FORTHASH set in Instrument Serif capitals, tracked +70. It ends in a solid square, the “hash seal”: one pixel of the cipher grid, standing in for a full stop. It is part of the logo; never remove it.</p></div>
-    <div><h3>Clear space &amp; size</h3><p style="margin-top:12px">Keep clear space equal to the height of the seal square ×2 on every side. Minimum width: wordmark 96 px / 28 mm, horizontal 120 px, cipher mark 16 px.</p></div>
+    <div><h3>The wordmark</h3><p style="margin-top:12px">FORTHASH in bold sans capitals, outlined from DejaVu Sans Bold, with no full stop. It is a logo, not live type: always place the supplied files, never retype it.</p></div>
+    <div><h3>Clear space &amp; size</h3><p style="margin-top:12px">Keep clear space equal to one cipher pillar (¼ of the mark’s height) on every side. Minimum width: wordmark 96 px / 28 mm, horizontal 120 px, cipher mark 16 px.</p></div>
     <div><h3>When to use which</h3><p style="margin-top:12px">Wordmark for headers and documents. Stacked when width is tight. Cipher alone only where the name is already present (favicon, footer seal, report corner).</p></div>
   </div>
   <div class="grid g4" style="margin-top:56px">
@@ -167,7 +177,7 @@ ul.rules li{border-top:1px solid var(--rule);padding-top:12px}
   <div class="grid g4">
     <div class="sw" style="background:var(--cobalt);color:var(--paper)"><b>Cobalt</b><span>#2335D8<br>RGB 35 53 216</span></div>
     <div class="sw" style="background:var(--midnight);color:var(--paper)"><b>Midnight</b><span>#10135F<br>RGB 16 19 95</span></div>
-    <div class="sw" style="background:var(--paper);border:1px solid var(--rule)"><b>Paper</b><span>#F6F4EE<br>RGB 246 244 238</span></div>
+    <div class="sw" style="background:var(--paper);border:1px solid var(--rule)"><b>Paper</b><span>#F7F8FA<br>RGB 247 248 250</span></div>
     <div class="sw" style="background:var(--frost);color:var(--cobalt)"><b>Frost</b><span>#E4E8FA<br>RGB 228 232 250</span></div>
     <div class="sw" style="background:var(--peri)"><b>Periwinkle</b><span>#8F9CEF<br>Dither tints, rules on dark</span></div>
     <div class="sw" style="background:var(--ink);color:var(--paper)"><b>Ink</b><span>#0A0B2E<br>Body text</span></div>
@@ -178,20 +188,20 @@ ul.rules li{border-top:1px solid var(--rule);padding-top:12px}
   <ul class="rules" style="margin-top:40px;grid-template-columns:1fr 1fr 1fr;gap:24px">
     <li><b>One ink.</b> Pages are cobalt on paper, or paper on cobalt. Never cobalt and a second saturated colour.</li>
     <li><b>Contrast.</b> Cobalt on Paper 7.4:1 · Paper on Cobalt 7.4:1 · Ink on Paper 17:1 · Periwinkle on Midnight 6.4:1; on Cobalt use Frost, not Periwinkle, for small text. All pass AA for body text.</li>
-    <li><b>Parchment</b> is the only warm colour: one italic word, one rule, one highlight per view.</li>
+    <li><b>Parchment</b> is the only warm colour: one word, one rule, one highlight per view.</li>
   </ul>
 </div></section>
 
 <section><div class="wrap">
-  <div class="head"><span class="mono">04 — Type</span><h2>A serif that stands.</h2></div>
-  <div class="spec"><span class="mono">Display<br>Instrument Serif</span><div><div class="d1">Audits that <em style="color:var(--mist)">hold.</em></div></div></div>
-  <div class="spec"><span class="mono">Headings<br>Instrument Serif</span><div class="d2">Evidence. Impact. Remediation.</div></div>
+  <div class="head"><span class="mono">04 — Type</span><h2>Sans, set tight.</h2></div>
+  <div class="spec"><span class="mono">Display<br>Instrument Sans 600</span><div><div class="d1">Audits that <em style="color:var(--mist)">hold.</em></div></div></div>
+  <div class="spec"><span class="mono">Headings<br>Instrument Sans 600</span><div class="d2">Evidence. Impact. Remediation.</div></div>
   <div class="spec"><span class="mono">Text<br>Instrument Sans 400 / 500</span><p>We review smart contracts, protocols and cryptographic infrastructure, and document every finding with the evidence your engineers need to fix it. Body is 17–18 px, line-height 1.55, set in Ink on Paper.</p></div>
   <div class="spec"><span class="mono">Data &amp; labels<br>JetBrains Mono 500</span><div><span class="mono" style="color:var(--cobalt)">FH-2026-014 · SHA-256 9F3A…C7E1 · Critical → Resolved</span></div></div>
   <ul class="rules" style="margin-top:40px;grid-template-columns:1fr 1fr 1fr;gap:24px">
-    <li><b>Scale.</b> 12 · 14 · 17 · 28 · 44 · 84 · 168. Display is tight (−2% tracking, 0.95 leading).</li>
-    <li><b>Capitals</b> are for the logo and for monumental headlines only. Everything else is sentence case.</li>
-    <li><b>Italic</b> (Instrument Serif Italic) is for one emphasised word per headline, often in Parchment on dark.</li>
+    <li><b>Scale.</b> 12 · 14 · 17 · 24 · 36 · 68 · 132. Display is tight: −3.5% tracking (−4.5% above 100 px), 0.95–1.04 leading, weight 600.</li>
+    <li><b>Sentence case</b> everywhere. Capitals are only for mono labels and the logo.</li>
+    <li><b>No italics.</b> One emphasised word per headline is set in Cobalt (Periwinkle on dark), never in italic or a second typeface.</li>
   </ul>
 </div></section>
 
@@ -300,7 +310,7 @@ d.set({ glyph: 'squares', cell: 8 });</pre>
         <li><b>Plain and exact.</b> “We found a reentrancy in withdraw().” Not “we leverage cutting-edge synergies.”</li>
         <li><b>Calm authority.</b> No fear, no hype. The work is the claim.</li>
         <li><b>Show the proof.</b> Every claim links to a finding, a hash or a report.</li>
-        <li>Headline pattern: short declarative, one italic word. <em style="font-family:var(--serif);font-size:22px;color:var(--cobalt)">Built to hold.</em></li>
+        <li>Headline pattern: short declarative, one word in Cobalt. <em style="font-style:normal;font-weight:600;letter-spacing:-.03em;color:var(--cobalt)">Built to hold.</em></li>
       </ul></div>
   </div>
 </div></section>

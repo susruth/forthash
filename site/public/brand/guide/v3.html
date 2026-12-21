@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FortHash — Brand Guide v3 (Cobalt)</title>
+<link rel="icon" href="../Digital/favicon.svg">
+<style>
+@font-face{font-family:"Instrument Serif";src:url("../Fonts/InstrumentSerif-Regular.ttf");font-style:normal}
+@font-face{font-family:"Instrument Serif";src:url("../Fonts/InstrumentSerif-Italic.ttf");font-style:italic}
+@font-face{font-family:"Instrument Sans";src:url("../Fonts/InstrumentSans.ttf");font-weight:400 700}
+@font-face{font-family:"JetBrains Mono";src:url("../Fonts/JetBrainsMono.ttf");font-weight:100 800}
+:root{--cobalt:#2335D8;--midnight:#10135F;--paper:#F6F4EE;--frost:#E4E8FA;--peri:#8F9CEF;--ink:#0A0B2E;--mist:#5F648F;--parch:#F1E6CC;--rule:#CBD0EE;
+--serif:"Instrument Serif","Times New Roman",serif;--sans:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.mono{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mist)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1}
+h2{font-size:clamp(44px,6vw,84px);color:var(--cobalt);letter-spacing:-.01em}
+h3{font-size:30px;color:var(--cobalt)}
+p.lede{font-family:var(--serif);font-size:28px;line-height:1.25;max-width:30em}
+p{max-width:40em}
+section{border-top:1px solid var(--rule);padding:96px 0}
+.head{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-bottom:56px}
+.grid{display:grid;gap:24px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.tile{min-height:260px;display:grid;place-items:center;padding:40px;position:relative}
+.tile .cap{position:absolute;left:16px;bottom:12px}
+.tile.dark .cap,.tile.cob .cap{color:var(--frost)}
+.cob{background:var(--cobalt)}.dark{background:var(--midnight)}.fro{background:var(--frost)}.pap{background:#fff;border:1px solid var(--rule)}
+/* hero */
+.hero{background:var(--cobalt);color:var(--paper);padding:28px 0 0;position:relative;overflow:hidden}
+.hero .bar{display:flex;justify-content:space-between;align-items:center;padding-bottom:120px}
+.hero .bar .mono,.hero .sub .mono{color:var(--frost)}
+.hero h1{font-size:clamp(64px,11vw,168px);letter-spacing:-.02em;max-width:9em;position:relative;z-index:1}
+.hero h1 em{color:var(--parch)}
+.hero .sub{display:flex;justify-content:space-between;align-items:end;gap:40px;padding:48px 0 0}
+.hero .sub p{font-family:var(--serif);font-size:26px;line-height:1.25;color:#fff;max-width:22em}
+.hero canvas.scene{display:block;width:100%;height:520px;margin-top:40px}
+/* swatches */
+.sw{height:200px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.sw b{font:400 28px var(--serif)}.sw span{font:500 12px var(--mono);letter-spacing:.06em}
+.ratio{display:flex;height:64px;margin-top:40px}.ratio div{display:flex;align-items:end;padding:8px 10px}
+/* type */
+.spec{border-top:1px solid var(--rule);padding:28px 0;display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:baseline}
+.d1{font:400 clamp(56px,9vw,128px)/.95 var(--serif);color:var(--cobalt);letter-spacing:-.02em}
+.d2{font:400 56px/1 var(--serif);color:var(--cobalt)}
+
+/* dither */
+canvas{display:block;width:100%}
+.demo{background:#fff;border:1px solid var(--rule)}.demo canvas{height:460px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding:14px 16px;border-top:1px solid var(--rule);background:var(--paper)}
+.ctl button,.ctl label.up{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--cobalt);background:none;color:var(--cobalt);padding:8px 12px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--cobalt);color:var(--paper)}
+.ctl input[type=text]{font:500 13px var(--mono);border:1px solid var(--rule);padding:7px 10px;width:110px;background:#fff}
+.ctl input[type=range]{accent-color:var(--cobalt)}
+.glyphs{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}.glyphs canvas{height:110px;background:#fff;border:1px solid var(--rule)}
+pre{background:var(--midnight);color:var(--frost);font:400 13px/1.6 var(--mono);padding:24px;overflow:auto;white-space:pre}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;list-style:none;padding:0}
+.steps li{counter-increment:s;border-top:1px solid var(--rule);padding-top:12px}
+.steps li::before{content:"0" counter(s);display:block;font:500 12px var(--mono);color:var(--cobalt);margin-bottom:6px}
+.card .strip{height:130px;margin:-28px -28px 24px;width:calc(100% + 56px);max-width:none;border-bottom:1px solid var(--rule)}
+/* thumbnails */
+.thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--paper);border-bottom:1px solid var(--rule)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 900ms cubic-bezier(.2,0,0,1)}
+.post:hover .thumb img{transform:scale(1.04)}
+.post{display:flex;flex-direction:column;background:#fff;border:1px solid var(--rule);text-decoration:none;color:inherit}
+.post .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:14px;flex:1}
+.post h4{font:400 30px/1.05 var(--serif);color:var(--ink)}
+.post .meta{display:flex;justify-content:space-between}
+.post.rev{background:var(--cobalt);border-color:var(--cobalt)}.post.rev h4{color:#fff}.post.rev .meta{color:var(--frost)}.post.rev .thumb{border-color:var(--cobalt)}
+.thumb .mix{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 85%);mask-image:linear-gradient(90deg,transparent 30%,#000 85%)}
+.feature{display:grid;grid-template-columns:1.25fr 1fr;background:var(--cobalt);color:var(--paper)}
+.feature .thumb{aspect-ratio:auto;min-height:420px;border:0}
+.feature .body{padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.feature h4{font:400 clamp(36px,4vw,56px)/1 var(--serif);color:#fff}
+@media(max-width:860px){.feature{grid-template-columns:1fr}}
+/* sky */
+.sky{position:relative;aspect-ratio:16/10;overflow:hidden;background:#02030F}
+.sky canvas{width:100%;height:100%;display:block;image-rendering:auto}
+.sky .over{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.sky .over h3{font:400 clamp(40px,7vw,104px)/.95 var(--serif);color:var(--ink);opacity:0;transform:translateY(24px);transition:opacity 700ms cubic-bezier(.2,0,0,1),transform 700ms cubic-bezier(.2,0,0,1);text-align:center}
+.sky.shown .over h3{opacity:1;transform:none}
+.strip6{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.strip6 canvas{width:100%;aspect-ratio:16/10;display:block}
+.strip6 span{display:block;margin-top:6px}
+/* in the brand */
+.comp{position:relative;overflow:hidden;background:#02030F;aspect-ratio:16/9;outline:1px solid var(--rule);outline-offset:-1px}
+.comp canvas{position:absolute;inset:0;width:100%;height:100%}
+.comp .logo{position:absolute;left:32px;top:28px;height:38px}
+.comp .txt{opacity:0;transform:translateY(20px);transition:opacity 800ms cubic-bezier(.2,0,0,1),transform 800ms cubic-bezier(.2,0,0,1);position:absolute;left:0;right:0;bottom:11%;text-align:center;padding:0 24px}
+.comp h3{font:400 clamp(40px,7.4vw,112px)/.95 var(--serif);color:var(--ink);letter-spacing:-.02em}
+.comp p{margin-left:auto;margin-right:auto;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mist);margin-top:18px}
+.div-a{background:var(--paper);padding:72px 40px 24px;text-align:center}
+.div-a h4{font:400 56px/1 var(--serif);color:var(--cobalt)}
+.div-band{height:300px;position:relative}.div-band canvas{position:absolute;inset:0;width:100%;height:100%}
+.div-b{background:#02030F;color:var(--paper);padding:24px 40px 72px;text-align:center}
+.div-b h4{font:400 56px/1 var(--serif)}
+.comp.shown .txt{opacity:1;transform:none}
+/* components */
+.btn{display:inline-flex;align-items:center;gap:14px;background:var(--cobalt);color:var(--paper);font:500 15px var(--sans);padding:0 0 0 20px;height:48px;text-decoration:none}
+.btn i{display:grid;place-items:center;width:48px;height:48px;background:var(--paper);color:var(--cobalt);font-style:normal;border:1px solid var(--cobalt);margin-left:6px}
+.btn.ghost{background:none;color:var(--cobalt);border:1px solid var(--cobalt);padding:0 20px}
+.card{background:#fff;border:1px solid var(--rule);padding:28px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.card h4{font:400 34px/1.05 var(--serif);color:var(--ink)}
+.chip{align-self:flex-start;display:inline-flex;background:var(--frost);color:var(--cobalt);font:500 12px var(--mono);padding:6px 10px;letter-spacing:.06em}
+.dont{position:relative;overflow:hidden;padding:24px}.dont::after{content:"✕";position:absolute;top:12px;right:16px;color:#c0262d;font:600 18px var(--sans)}
+ul.rules{list-style:none;padding:0;display:grid;gap:12px}
+ul.rules li{border-top:1px solid var(--rule);padding-top:12px}
+.footer{background:var(--cobalt);color:var(--paper);padding:80px 0 40px}
+@media(max-width:860px){.head,.spec{grid-template-columns:1fr}.g2,.g3,.g4{grid-template-columns:1fr 1fr}.wrap{padding:0 20px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="bar"><img src="../Logo/Horizontal_Paper.svg" height="44" alt="FORTHASH"><span class="mono">Brand guide · v3 · Cobalt · Draft 0.1</span></div>
+    <h1>Built to <em>hold.</em><br>Proven by hash.</h1>
+    <div class="sub">
+      <p>A security firm that looks like a monument and verifies like a machine. Classical structure, rendered in hash marks.</p>
+      <span class="mono">Dec 2026</span>
+    </div>
+    <canvas class="scene" data-fh-dither data-src="scene:colonnade" data-glyph="hash" data-cell="11" data-ink="#C9D0F7" data-animate aria-label="Dithered 3D colonnade" role="img"></canvas>
+  </div>
+</header>
+
+<main>
+<section><div class="wrap">
+  <div class="head"><span class="mono">01 — Idea</span><h2>Fort + Hash.</h2></div>
+  <div class="grid g2">
+    <p class="lede">“Forth” means forward. “Fort” is what stands. “Hash” is how you prove it hasn’t changed. FortHash makes systems that stand, and shows the proof.</p>
+    <ul class="rules">
+      <li><b>Fort — the permanent.</b> Classical architecture, columns, statues, a serif voice. Things built to last centuries.</li>
+      <li><b>Hash — the verifiable.</b> The # glyph, dithered fields, pixel grids, monospaced digests. The same thing, reduced to bits.</li>
+      <li><b>One colour.</b> Everything is printed in a single cobalt ink on paper, the way a banknote, a blueprint or a piece of delftware is.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><span class="mono">02 — Logo</span><h2>One mark, two voices.</h2></div>
+  <p class="lede" style="margin-bottom:48px">The cipher mark stays exactly as it was: the pixel-built F and H, on an 8×8 grid. What changes is the colour, and the new serif wordmark that sits beside it.</p>
+  <div class="grid g2">
+    <div class="tile pap"><img src="../Logo/Wordmark_Cobalt.svg" width="420" alt="FORTHASH wordmark"><span class="cap mono">Primary wordmark · Cobalt on Paper</span></div>
+    <div class="tile cob"><img src="../Logo/Wordmark_Paper.svg" width="420" alt=""><span class="cap mono">Paper on Cobalt</span></div>
+    <div class="tile fro"><img src="../Logo/Stacked_Cobalt.svg" height="150" alt=""><span class="cap mono">Stacked · for square formats</span></div>
+    <div class="tile dark"><img src="../Logo/Stacked_Paper.svg" height="150" alt=""><span class="cap mono">Stacked · Paper on Midnight</span></div>
+    <div class="tile pap"><img src="../Logo/Horizontal_Cobalt.svg" height="64" alt=""><span class="cap mono">Horizontal · mark + wordmark</span></div>
+    <div class="tile cob"><img src="../Logo/FH_Cipher_Paper.svg" height="120" alt=""><span class="cap mono">Cipher mark · favicons, avatars, seals</span></div>
+  </div>
+  <div class="grid g3" style="margin-top:56px">
+    <div><h3>The wordmark</h3><p style="margin-top:12px">FORTHASH set in Instrument Serif capitals, tracked +70. It ends in a solid square, the “hash seal”: one pixel of the cipher grid, standing in for a full stop. It is part of the logo; never remove it.</p></div>
+    <div><h3>Clear space &amp; size</h3><p style="margin-top:12px">Keep clear space equal to the height of the seal square ×2 on every side. Minimum width: wordmark 96 px / 28 mm, horizontal 120 px, cipher mark 16 px.</p></div>
+    <div><h3>When to use which</h3><p style="margin-top:12px">Wordmark for headers and documents. Stacked when width is tight. Cipher alone only where the name is already present (favicon, footer seal, report corner).</p></div>
+  </div>
+  <div class="grid g4" style="margin-top:56px">
+    <div class="tile pap dont" style="min-height:160px"><img src="../Logo/Wordmark_Cobalt.svg" width="150" style="transform:scaleX(1.3)" alt=""><span class="cap mono">Don’t stretch</span></div>
+    <div class="tile pap dont" style="min-height:160px"><img src="../Logo/Wordmark_Cobalt.svg" width="150" style="filter:hue-rotate(120deg)" alt=""><span class="cap mono">Don’t recolour</span></div>
+    <div class="tile cob dont" style="min-height:160px"><img src="../Logo/Wordmark_Midnight.svg" width="150" alt=""><span class="cap mono">Don’t use low contrast</span></div>
+    <div class="tile pap dont" style="min-height:160px"><img src="../Logo/Wordmark_Cobalt.svg" width="150" style="filter:drop-shadow(4px 4px 0 #8F9CEF)" alt=""><span class="cap mono">No effects</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><span class="mono">03 — Colour</span><h2>Cobalt on paper.</h2></div>
+  <div class="grid g4">
+    <div class="sw" style="background:var(--cobalt);color:var(--paper)"><b>Cobalt</b><span>#2335D8<br>RGB 35 53 216</span></div>
+    <div class="sw" style="background:var(--midnight);color:var(--paper)"><b>Midnight</b><span>#10135F<br>RGB 16 19 95</span></div>
+    <div class="sw" style="background:var(--paper);border:1px solid var(--rule)"><b>Paper</b><span>#F6F4EE<br>RGB 246 244 238</span></div>
+    <div class="sw" style="background:var(--frost);color:var(--cobalt)"><b>Frost</b><span>#E4E8FA<br>RGB 228 232 250</span></div>
+    <div class="sw" style="background:var(--peri)"><b>Periwinkle</b><span>#8F9CEF<br>Dither tints, rules on dark</span></div>
+    <div class="sw" style="background:var(--ink);color:var(--paper)"><b>Ink</b><span>#0A0B2E<br>Body text</span></div>
+    <div class="sw" style="background:var(--mist);color:var(--paper)"><b>Mist</b><span>#5F648F<br>Secondary text</span></div>
+    <div class="sw" style="background:var(--parch)"><b>Parchment</b><span>#F1E6CC<br>Warm accent, rare</span></div>
+  </div>
+  <div class="ratio"><div style="flex:55;background:var(--paper);border:1px solid var(--rule)" class="mono">Paper 55%</div><div style="flex:25;background:var(--cobalt)" class="mono" style="color:var(--frost)">Cobalt 25%</div><div style="flex:10;background:var(--midnight)" class="mono" style="color:var(--peri)">Midnight 10%</div><div style="flex:7;background:var(--frost)" class="mono">Frost</div><div style="flex:3;background:var(--parch)"></div></div>
+  <ul class="rules" style="margin-top:40px;grid-template-columns:1fr 1fr 1fr;gap:24px">
+    <li><b>One ink.</b> Pages are cobalt on paper, or paper on cobalt. Never cobalt and a second saturated colour.</li>
+    <li><b>Contrast.</b> Cobalt on Paper 7.4:1 · Paper on Cobalt 7.4:1 · Ink on Paper 17:1 · Periwinkle on Midnight 6.4:1; on Cobalt use Frost, not Periwinkle, for small text. All pass AA for body text.</li>
+    <li><b>Parchment</b> is the only warm colour: one italic word, one rule, one highlight per view.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><span class="mono">04 — Type</span><h2>A serif that stands.</h2></div>
+  <div class="spec"><span class="mono">Display<br>Instrument Serif</span><div><div class="d1">Audits that <em style="color:var(--mist)">hold.</em></div></div></div>
+  <div class="spec"><span class="mono">Headings<br>Instrument Serif</span><div class="d2">Evidence. Impact. Remediation.</div></div>
+  <div class="spec"><span class="mono">Text<br>Instrument Sans 400 / 500</span><p>We review smart contracts, protocols and cryptographic infrastructure, and document every finding with the evidence your engineers need to fix it. Body is 17–18 px, line-height 1.55, set in Ink on Paper.</p></div>
+  <div class="spec"><span class="mono">Data &amp; labels<br>JetBrains Mono 500</span><div><span class="mono" style="color:var(--cobalt)">FH-2026-014 · SHA-256 9F3A…C7E1 · Critical → Resolved</span></div></div>
+  <ul class="rules" style="margin-top:40px;grid-template-columns:1fr 1fr 1fr;gap:24px">
+    <li><b>Scale.</b> 12 · 14 · 17 · 28 · 44 · 84 · 168. Display is tight (−2% tracking, 0.95 leading).</li>
+    <li><b>Capitals</b> are for the logo and for monumental headlines only. Everything else is sentence case.</li>
+    <li><b>Italic</b> (Instrument Serif Italic) is for one emphasised word per headline, often in Parchment on dark.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><span class="mono">05 — Imagery</span><h2>Real depth, then hash.</h2></div>
+  <p class="lede" style="margin-bottom:48px">No flat 2D art. Every image starts as something with <b>real perspective and weight</b>: a 3D render or a photograph of classical architecture, statuary, fortification or instruments. It is then dithered into a field of <b>hash marks</b>, so the picture is built from the brand’s own symbol.</p>
+
+  <ol class="steps" style="margin-bottom:56px">
+    <li><b>Source.</b> Download a photograph or 3D render (Poly Haven, Sketchfab, Unsplash, museum open-access collections), or generate one (Blender, Midjourney, Fable). Check the licence.</li>
+    <li><b>Frame.</b> Strong one-point perspective, a single hard light from the left, deep shadows, plain background. Columns, aisles, stairs, towers and statues work best.</li>
+    <li><b>Dither.</b> Convert to one ink with <span class="mono" style="color:var(--cobalt)">hash-dither.js</span>. Default glyph is <b>#</b>; cell size 8–14 px.</li>
+    <li><b>Place.</b> Cobalt on Paper, or Frost on Cobalt. Never put text on top of the dither; give text its own ground.</li>
+  </ol>
+
+  <div class="demo">
+    <canvas id="live" data-fh-dither data-src="scene:colonnade" data-glyph="hash" data-cell="10" data-ink="#2335D8" data-animate aria-label="Live dither demo" role="img"></canvas>
+    <div class="ctl" id="ctl">
+      <span class="mono">Glyph</span>
+      <button data-g="hash" aria-pressed="true">#  hash</button><button data-g="dots" aria-pressed="false">● dots</button><button data-g="squares" aria-pressed="false">■ squares</button><button data-g="plus" aria-pressed="false">+ plus</button><button data-g="cross" aria-pressed="false">× cross</button>
+      <span class="mono">Custom</span><input type="text" id="custom" value=" ·:/#@" aria-label="Custom glyph ramp, light to dark">
+      <span class="mono">Cell</span><input type="range" id="cell" min="6" max="22" value="10">
+      <button id="inv" aria-pressed="false">Invert</button>
+      <label class="up">Drop your own image<input type="file" id="file" accept="image/*" hidden></label>
+      <button id="scene" aria-pressed="false">Back to 3D scene</button>
+    </div>
+  </div>
+  <p class="mono" style="margin-top:12px">Live: this is the same module the website uses. Try your own photo.</p>
+
+  <h3 style="margin:64px 0 20px">Glyphs are a setting, not a fixed asset</h3>
+  <div class="glyphs">
+    <div><canvas data-fh-dither data-src="gradient" data-glyph="hash" data-cell="10"></canvas><p class="mono" style="margin-top:8px">hash (default)</p></div>
+    <div><canvas data-fh-dither data-src="gradient" data-glyph="dots" data-cell="10"></canvas><p class="mono" style="margin-top:8px">dots</p></div>
+    <div><canvas data-fh-dither data-src="gradient" data-glyph="squares" data-cell="10"></canvas><p class="mono" style="margin-top:8px">squares</p></div>
+    <div><canvas data-fh-dither data-src="gradient" data-glyph="plus" data-cell="10"></canvas><p class="mono" style="margin-top:8px">plus</p></div>
+    <div><canvas data-fh-dither data-src="gradient" data-glyph="custom:  .0101" data-cell="10"></canvas><p class="mono" style="margin-top:8px">custom · binary</p></div>
+  </div>
+  <p style="margin:24px 0 20px">Developers pick the glyph per image, or change the site default in one place. Any characters work as a custom ramp, written light to dark.</p>
+<pre>&lt;script src="/brand/Imagery/hash-dither.js"&gt;&lt;/script&gt;
+
+&lt;canvas data-fh-dither
+        data-src="/img/forum.jpg"   <span style="color:#8F9CEF">← photo, 3D render, or scene:colonnade</span>
+        data-glyph="hash"          <span style="color:#8F9CEF">← hash | dots | squares | plus | cross | custom:" .:#"</span>
+        data-cell="10" data-ink="#2335D8" data-animate&gt;&lt;/canvas&gt;
+
+<span style="color:#8F9CEF">// or live:</span>
+const d = FHDither.create(canvas, { src, glyph: 'hash', cell: 10 });
+d.set({ glyph: 'squares', cell: 8 });</pre>
+
+  <ul class="rules" style="margin-top:48px;grid-template-columns:1fr 1fr 1fr;gap:24px">
+    <li><b>Subjects.</b> Photographed or rendered 3D: temples, colonnades, statues, fortress walls, satellites, planets. Anything with the weight of history and clear depth.</li>
+    <li><b>Treatments.</b> Hash-dither in Cobalt on Paper; Frost on Cobalt; Periwinkle on Midnight. One ink, ordered (Bayer) dither, no gradients or smoothing.</li>
+    <li><b>Never.</b> Flat 2D silhouettes or vector clip-art, stock “hacker” imagery, padlocks, shields, neon circuitry, full-colour photography, or text laid on top of the dither.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><span class="mono">06 — Engravings &amp; thumbnails</span><h2>Piranesi, in cobalt.</h2></div>
+  <p class="lede" style="margin-bottom:48px">The drawn-architecture look from the references lives in thumbnails and bands: blog posts, research, reports, case studies. Engraved views of classical buildings are printed in one clean cobalt ink on paper, and can melt into hash-dither at the edge.</p>
+  <div class="grid g3">
+    <a class="post" href="#"><div class="thumb"><img src="../Imagery/engravings/pantheon-cobalt.jpg" alt=""></div><div class="body"><div class="meta mono"><span>Research</span><span>12 min</span></div><h4>Why reentrancy keeps coming back</h4></div></a>
+    <a class="post" href="#"><div class="thumb"><img src="../Imagery/engravings/colosseum-cobalt.jpg" alt=""><canvas class="mix" data-fh-dither data-src="../Imagery/engravings/colosseum-gray.jpg" data-glyph="hash" data-cell="7" data-bg="#F6F4EE" aria-hidden="true"></canvas></div><div class="body"><div class="meta mono"><span>Audit notes</span><span>8 min</span></div><h4>Reading a bridge like a building</h4></div></a>
+    <a class="post rev" href="#"><div class="thumb"><img src="../Imagery/engravings/portunus-cobalt.jpg" alt=""></div><div class="body"><div class="meta mono"><span>Case study</span><span>6 min</span></div><h4>Four weeks inside a vault protocol</h4></div></a>
+  </div>
+  <div class="feature" style="margin-top:24px">
+    <div class="thumb"><img src="../Imagery/engravings/jove-cobalt.jpg" alt=""></div>
+    <div class="body"><span class="mono" style="color:var(--frost)">Featured · Sample report</span><h4>Evidence, impact, remediation: read a full audit.</h4><a class="btn" style="background:var(--paper);color:var(--cobalt);align-self:flex-start" href="#">Open the sample<i style="background:var(--cobalt);color:var(--paper);border-color:var(--paper)">→</i></a></div>
+  </div>
+  <p class="mono" style="margin:12px 0 40px">Middle card: the engraving dissolves into hash-dither (same module, <span style="color:var(--cobalt)">data-src</span> = the greyscale file). Placeholders are Piranesi’s <i>Vedute di Roma</i> etchings, public domain; see Imagery/engravings/CREDITS.txt.</p>
+  <ul class="rules" style="grid-template-columns:1fr 1fr 1fr;gap:24px">
+    <li><b>Subjects.</b> Engraved or etched views of classical architecture: temples, colonnades, arches, ruins, fortresses. Piranesi, Dürer, Hollar and other pre-1900 plates; museum open-access collections (Met, Rijksmuseum, SMK, Cleveland, Wikimedia Commons). Check each licence. Or commission an illustrator in the same line style.</li>
+    <li><b>Treatment.</b> One ink: Cobalt on Paper (<span class="mono" style="color:var(--cobalt)">-cobalt</span> files). Choose plates with open sky and clear line work; avoid dense, dark or heavily hatched scenes. <b>Never invert</b> an engraving to paper-on-cobalt, it turns muddy. On dark cards, keep the print as a paper panel against the cobalt field. Crop out captions and margins. Never sepia, black or full colour.</li>
+    <li><b>Where.</b> Blog and research thumbnails (4:3), featured banners, report covers, section dividers, footer horizon. One engraving per card, matched to the topic where possible. Titles always sit below or beside the image, never over it.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><span class="mono">07 — Layout &amp; components</span><h2>Ruled, square, quiet.</h2></div>
+  <div class="grid g3">
+    <div class="card"><span class="chip">SMART CONTRACTS</span><h4>Vault authorization review</h4><span class="mono">Report FH-2026-014 →</span></div>
+    <div class="card" style="background:var(--frost)"><canvas class="strip" data-fh-dither data-src="gradient" data-glyph="hash" data-cell="9" aria-hidden="true"></canvas><div><span class="chip" style="background:#fff">PROTOCOLS</span></div><h4 style="margin-top:20px">Cross-chain bridge audit</h4><span class="mono" style="margin-top:20px">Report FH-2026-009 →</span></div>
+    <div class="card" style="background:var(--cobalt);color:var(--paper);border-color:var(--cobalt)"><span class="chip" style="background:var(--midnight);color:var(--peri)">CRYPTOGRAPHY</span><h4 style="color:#fff">Signature scheme review</h4><span class="mono" style="color:var(--frost)">Report FH-2026-003 →</span></div>
+  </div>
+  <div style="display:flex;gap:24px;margin-top:40px;align-items:center;flex-wrap:wrap">
+    <a class="btn" href="#">Request an audit<i>→</i></a>
+    <a class="btn ghost" href="#">Read the sample report</a>
+  </div>
+  <ul class="rules" style="margin-top:48px;grid-template-columns:1fr 1fr 1fr;gap:24px">
+    <li><b>Text never sits on dither.</b> Dithered imagery lives in its own block (strip, panel, full-bleed band); copy sits on flat Paper, Frost or Cobalt.</li>
+    <li><b>Square corners.</b> Radius is 0 everywhere. Hairline rules (1 px, Rule colour) separate, never boxes with shadows.</li>
+        <li><b>Colour blocks.</b> Alternate Paper and full-bleed Cobalt or Midnight sections. Footers are always Cobalt, with a hash-dithered band along the bottom edge.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><span class="mono">08 — Motion &amp; voice</span><h2>Slow, then certain.</h2></div>
+  <div class="grid g2">
+    <div><h3>Motion</h3>
+      <ul class="rules" style="margin-top:16px">
+        <li>Easing <span class="mono" style="color:var(--cobalt)">cubic-bezier(.2,0,0,1)</span>, 360 ms default, 900 ms for hero reveals.</li>
+        <li>Dithered images resolve from sparse glyphs to the full ramp as they enter the viewport, scrubbed by scroll; hero scenes may dolly slowly.</li>
+        <li>Hash digests may scramble and settle on hover; nothing bounces.</li>
+        <li>Respect <span class="mono">prefers-reduced-motion</span>: show the final state.</li>
+      </ul></div>
+    <div><h3>Voice</h3>
+      <ul class="rules" style="margin-top:16px">
+        <li><b>Plain and exact.</b> “We found a reentrancy in withdraw().” Not “we leverage cutting-edge synergies.”</li>
+        <li><b>Calm authority.</b> No fear, no hype. The work is the claim.</li>
+        <li><b>Show the proof.</b> Every claim links to a finding, a hash or a report.</li>
+        <li>Headline pattern: short declarative, one italic word. <em style="font-family:var(--serif);font-size:22px;color:var(--cobalt)">Built to hold.</em></li>
+      </ul></div>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <div class="head"><span class="mono">09 — Intro gradient</span><h2>Space, then sky.</h2></div>
+  <p class="lede" style="margin-bottom:48px">The page opens in black. A band of deep blue climbs the screen on a curved horizon, brightens to sky and paper, then lifts away to reveal the content. Always smooth, never busy: one gradient, one curve, no noise.</p>
+  <div class="sky" id="skybox"><canvas id="sky" data-fh-sky data-autoplay data-live data-pointer data-scroll data-rest="1.0" data-palette="cobalt"></canvas><div class="over"><h3>Built to <em>hold.</em></h3></div></div>
+  <div class="ctl" style="border:1px solid var(--rule);border-top:0">
+    <button id="replay">▶ Replay intro</button><span class="mono" style="color:var(--mist)">Move the pointer over it. It breathes on its own.</span>
+    <span class="mono">Scrub</span><input type="range" id="scrubr" min="0" max="1000" value="0" style="width:260px">
+    <span class="mono">Palette</span>
+    <button data-pal="cobalt" aria-pressed="true">Cobalt (brand)</button><button data-pal="sky" aria-pressed="false">Sky (reference)</button>
+    <span class="mono" id="tread">t = 0.00 s</span>
+  </div>
+
+  <h3 style="margin:64px 0 20px">Six stills, same timeline</h3>
+  <div class="strip6">
+    <div><canvas data-fh-sky data-seek="0.03"></canvas><span class="mono">0.03 s · space</span></div>
+    <div><canvas data-fh-sky data-seek="0.40"></canvas><span class="mono">0.40 s · rising</span></div>
+    <div><canvas data-fh-sky data-seek="0.80"></canvas><span class="mono">0.80 s · slowing</span></div>
+    <div><canvas data-fh-sky data-seek="1.20"></canvas><span class="mono">1.20 s · hold ends</span></div>
+    <div><canvas data-fh-sky data-seek="1.50"></canvas><span class="mono">1.50 s · lifting</span></div>
+    <div><canvas data-fh-sky data-seek="1.85"></canvas><span class="mono">1.85 s · paper</span></div>
+  </div>
+
+  <h3 style="margin:64px 0 20px">What the reference taught us (measured, 30 fps)</h3>
+  <ul class="rules" style="grid-template-columns:1fr 1fr 1fr;gap:24px">
+    <li><b>One rigid band.</b> The colour profile never changes shape. It only travels. Black → near-black navy → deep ultramarine → royal blue → azure → sky → white spans a constant ~18.5% of the container width (≈118 px at 636 px) between 10% and 85% brightness, in every frame.</li>
+    <li><b>Curved horizon.</b> Every isoline is a shallow smile: the centre sits lower than the edges. Sag is ~3% of width on the bright side and ~7% on the dark side, so the black reads like the limb of a huge planet.</li>
+    <li><b>Three-beat motion.</b> (1) 0–0.3 s slow start, accelerating from the bottom edge. (2) 0.3–1.1 s peak speed (~0.55 viewport/0.1 s), then a long ease-out down to a near-stop with the band resting in the top quarter. (3) 1.1–1.85 s an accelerating lift off the top that exposes pure white and lets content appear.</li>
+    <li><b>Content timing.</b> Text fades in at ~1.15 s, as the band is still crossing the top, so the headline lands on light blue and settles onto white. Nothing animates until the band has nearly stopped.</li>
+    <li><b>Frame 0.</b> Fully black with a hairline orbit ring and a few tiny marks at ~10% brightness, gone by 0.4 s. We can echo this with a faint ring of <b>#</b> glyphs.</li>
+    <li><b>Palette.</b> The reference is a cool ultramarine → cyan-sky. Cobalt keeps the same lightness steps (Cobalt <span class="mono" style="color:var(--cobalt)">#2335D8</span> lands at ≈24% brightness, like the reference’s deepest saturated blue) but stays in our violet-leaning blue and finishes on Paper instead of pure white.</li>
+  </ul>
+<pre>&lt;script src="/brand/Imagery/hash-sky.js"&gt;&lt;/script&gt;
+&lt;canvas data-fh-sky data-palette="cobalt" data-autoplay&gt;&lt;/canvas&gt;     <span style="color:#8F9CEF">intro, plays once when visible</span>
+&lt;canvas data-fh-sky data-scrub&gt;&lt;/canvas&gt;                          <span style="color:#8F9CEF">scrubbed by scroll (preferred for scroll effects)</span>
+
+const sky = FHSky.create(canvas, {palette:'cobalt'});
+sky.play({ onReveal(){ hero.classList.add('in') } });    <span style="color:#8F9CEF">// fires at 1.15 s</span>
+sky.progress(0.5);                                        <span style="color:#8F9CEF">// or drive it yourself, 0..1</span></pre>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><span class="mono">10 — The gradient in the brand</span><h2>Used sparingly, always alive.</h2></div>
+  <p class="lede" style="margin-bottom:48px">The sky gradient is the brand’s one soft moment. Everything else is flat ink and hairlines, so a single slow gradient reads as atmosphere. It is never decoration on every section.</p>
+  <h3 style="margin-bottom:20px">1 · Hero</h3>
+  <div class="comp"><canvas data-fh-sky data-autoplay data-live data-pointer data-scroll data-rest="1.0"></canvas><img class="logo" src="../Logo/Wordmark_Paper.svg" alt="FORTHASH"><div class="txt"><h3>Built to <em>hold.</em></h3><p>Independent security research for Web3 · Request an audit →</p></div></div>
+  <p class="mono" style="margin:12px 0 56px">Logo on the dark top, headline on the paper-bright base: both always sit on flat tones, never on the transition itself.</p>
+
+  <h3 style="margin-bottom:20px">2 · Section divider</h3>
+  <div><div class="div-a"><h4>Evidence on paper.</h4></div><div class="div-band"><canvas data-fh-sky data-live data-flip data-fit data-pointer data-scroll data-amp=".8"></canvas></div><div class="div-b"><h4>Then the dark.</h4></div></div>
+  <p class="mono" style="margin:12px 0 56px">One divider per page at most, between a Paper section and the dark footer or a closing call to action. The band is flipped and fitted so it ends exactly on <span style="color:var(--cobalt)">Night #02030F</span>.</p>
+
+  <ul class="rules" style="grid-template-columns:1fr 1fr 1fr;gap:24px">
+    <li><b>Where.</b> Home hero (once, on load), one divider before the closing CTA, report and case-study covers. Not on cards, buttons, tables or every section.</li>
+    <li><b>How it moves.</b> A slow organic warp (under 1% of width), breathing band width, and layered parallax: the dark far layer shifts ~5% while the bright near layer shifts ~27% with pointer and scroll, damped so it glides. Pauses off-screen; frozen for reduced-motion.</li>
+    <li><b>Rules.</b> Brand palette only (Cobalt ramp). Text never sits on the transition zone. Max one gradient in view. If JS is off or the device is low-power, use the static token <span class="mono" style="color:var(--cobalt)">--fh-sky</span>.</li>
+  </ul>
+</div></section>
+
+</main>
+
+<footer class="footer"><div class="wrap" style="display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap">
+  <img src="../Logo/Stacked_Paper.svg" height="110" alt="FORTHASH">
+  <div class="mono" style="color:var(--frost);text-align:right">Files: /brand/Logo · /brand/Tokens · /brand/Fonts · /brand/Imagery<br>Fonts: SIL OFL 1.1 · © 2026 FORTHASH</div>
+</div></footer>
+<script src="../Imagery/hash-dither.js?v=4"></script>
+<script src="../Imagery/hash-sky.js?v=4"></script>
+<script>
+(function(){
+  const live=document.getElementById('live'); const go=()=>live._fh;
+  const btns=[...document.querySelectorAll('#ctl [data-g]')];
+  btns.forEach(b=>b.onclick=()=>{btns.forEach(x=>x.setAttribute('aria-pressed',x===b));go().set({glyph:b.dataset.g})});
+  document.getElementById('custom').oninput=e=>{btns.forEach(x=>x.setAttribute('aria-pressed','false'));go().set({glyph:'custom:'+e.target.value})};
+  document.getElementById('cell').oninput=e=>go().set({cell:+e.target.value});
+  const inv=document.getElementById('inv');inv.onclick=()=>{const on=inv.getAttribute('aria-pressed')!=='true';inv.setAttribute('aria-pressed',on);go().set({invert:on})};
+  document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(f)go().set({src:URL.createObjectURL(f),animate:false})};
+  
+  const sky=document.getElementById('sky'),box=document.getElementById('skybox'),tr=document.getElementById('tread'),sr=document.getElementById('scrubr');
+  const S=()=>sky._sky;
+  function showT(t){tr.textContent='t = '+t.toFixed(2)+' s';box.classList.toggle('shown',t>1.15)}
+  const origSeek=null;
+  document.getElementById('replay').onclick=()=>{box.classList.remove('shown');const s=S();s.stop();s.play({thenLive:{rest:1.0,pointer:true,scroll:true}})};
+  // text reveal follows the intro: show once the band has lifted
+  sky.addEventListener('fhsky:reveal',()=>box.classList.add('shown'));
+  document.querySelectorAll('.comp canvas').forEach(c=>c.addEventListener('fhsky:reveal',()=>c.parentElement.classList.add('shown')));
+  sr.oninput=()=>{S().stop();const t=sr.value/1000*S().duration;S().seek(t);showT(t)};
+  document.querySelectorAll('[data-pal]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-pal]').forEach(x=>x.setAttribute('aria-pressed',x===b));S().setPalette(b.dataset.pal)});
+  document.getElementById('scene').onclick=()=>go().set({src:'scene:colonnade',animate:true});
+})();
+</script>
+</body>
+</html>

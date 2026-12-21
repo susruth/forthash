@@ -1,4 +1,4 @@
-// FortHash page-transition wrapper: owns the transition for EVERY page (not just the hero), and the page never reloads.
+// FortHash page-transition wrapper (seamless: content cross-fades, no curtain): owns the transition for EVERY page (not just the hero), and the page never reloads.
 //   1. cover   - a dark gradient curtain drops from the top and fills the screen (old page hidden underneath)
 //   2. swap    - while the screen is fully covered: <main> + footer replaced, title/meta/history updated, scroll reset to 0, page re-initialised
 //   3. reveal  - the curtain lifts away from the top with a soft gradient edge, uncovering the new page; its hero gradient comes down from above
@@ -59,43 +59,22 @@
       addEventListener('load', () => html.classList.remove('pt-in'), { once: true });
       requestAnimationFrame(() => setTimeout(() => opts.onArrive && opts.onArrive(), 60));
     }
-    if (!pt) return;
-    let busy = false, sky = null;
-    const cv = pt.querySelector('canvas');
+    let busy = false;
 
-    const BTM = 0.1226, sine = p => 0.5 - 0.5 * Math.cos(Math.PI * p);
-    // curtain geometry in width units: y0 = where the solid edge sits (0 = top of screen); the soft fringe is ~0.34 long
-    function curtain(flip, y0) {
-      const asp = (cv.clientHeight || innerHeight || 1) / (cv.clientWidth || innerWidth || 1);
-      sky.set({ flip, fade: true, cap: false, dark: 1, tight: 1, y0px: null, pos: (y0 + BTM) / asp });
-    }
-    function run(ms, from, to, flip) {
-      return new Promise(res => {
-        const t0 = performance.now();
-        (function tick(now) {
-          const p = Math.min(1, (now - t0) / ms);
-          curtain(flip, from + (to - from) * sine(p));
-          if (p < 1) requestAnimationFrame(tick); else res();
-        })(t0);
-      });
-    }
     const wait = ms => new Promise(r => setTimeout(r, ms));
 
     async function go(u, push) {
       busy = true;
       if (root.fhLenis) root.fhLenis.stop();
       try {
-        if (!sky) sky = FHSky.create(cv, { res: 110, fade: true, pos: 3 });
-        const asp = (cv.clientHeight || innerHeight || 1) / (cv.clientWidth || innerWidth || 1), top = -0.42, full = asp + 0.14;
-        curtain(false, top); pt.style.opacity = ''; pt.classList.add('cover');
-        const page = fetchPage(u.href);                               // loads while the curtain drops
-        if (!reduce) await run(800, top, full, false); curtain(false, full);
-        const text = await page;                                      // screen is fully covered from here
+        const page = fetchPage(u.href);                               // loads while the current page fades out
+        html.classList.add('pt-out');
+        await wait(reduce ? 0 : 180);
+        const text = await page;
         if (push) history.pushState({ fh: 1 }, '', u.href);
-        swapIn(text, u.href);
-        await wait(reduce ? 0 : 180);                                 // heavy layout settles while nothing is visible
-        if (!reduce) await run(1000, full, top, true);                // curtain lifts from the top, new page underneath
-        pt.classList.remove('cover');
+        swapIn(text, u.href);                                         // swapped while invisible; the new page's sky is already painted
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        html.classList.remove('pt-out');                              // new page fades up in place
         if (root.fhLenis) root.fhLenis.start();
         busy = false;
       } catch (err) {

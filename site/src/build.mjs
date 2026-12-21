@@ -4,10 +4,20 @@ import { dirname, resolve } from 'node:path';
 import { services, guides, process as stages } from './content.mjs';
 import { renderHome } from './v3/home.mjs';
 import { renderInner } from './v3/pages.mjs';
+import { sitemapXml, robotsTxt, llmsTxt } from './v3/seo.mjs';
+import { execFileSync } from 'node:child_process';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
-const origin = 'https://forthash-protocol-security.susruth650207.chatgpt.site';
+// Canonical URLs, sitemap, OG and JSON-LD all derive from this. Set SITE_ORIGIN to the production domain when building for release.
+const origin = (process.env.SITE_ORIGIN || 'https://forthash-protocol-security.susruth650207.chatgpt.site').replace(/\/$/, '');
+const today = new Date().toISOString().slice(0, 10);
+// Real last-modified dates from git (YYYY-MM-DD); uncommitted edits count as today.
+const git = (...args) => { try { return execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim(); } catch { return ''; } };
+const lastModified = file => git('status', '--porcelain', '--', file) ? today : (git('log', '-1', '--format=%cs', '--', file) || today);
+const firstCommitted = file => git('log', '--diff-filter=A', '--format=%cs', '--', file).split('\n').pop() || today;
+const srcDates = { home: lastModified('src/v3/home.mjs'), pages: lastModified('src/v3/pages.mjs'), content: lastModified('src/content.mjs') };
+const newest = (...d) => d.sort().pop();
 const sampleReportData = JSON.parse(await readFile(resolve(root,'public/reports/forthash-sample-audit-report.json'),'utf8'));
 const reportAssetVersion = encodeURIComponent(sampleReportData.sha256.slice(0,12));
 const sampleReport = {...sampleReportData,pdf:`${sampleReportData.pdf}?v=${reportAssetVersion}`,cover:`${sampleReportData.cover}?v=${reportAssetVersion}`};
@@ -126,22 +136,32 @@ const aboutPage = `${pageHero('About FortHash','A security partner for teams bui
 
 const contactPage = `<section class="contact-page"><div class="wrap contact-layout"><div class="contact-intro"><h1>Request an audit</h1><p class="lead">Share the essentials. We’ll start with the right questions.</p><a class="contact-address" href="mailto:inquire@forthash.com">inquire@forthash.com</a><div class="contact-checklist">${['The code or system in scope','Architecture & dependencies','Your chain & target timeline'].map(x=>`<div>${icon('check')}<span>${x}</span></div>`).join('')}</div><p class="contact-private">Private repository? Describe the scope first.</p></div><div class="form-shell"><form id="audit-form"><div class="form-row"><label>Project name<input name="project" autocomplete="organization" placeholder="Your protocol or company" required maxlength="140"></label><label>Work email<input name="email" type="email" autocomplete="email" placeholder="you@company.com" required maxlength="254"></label></div><label>Review type<select name="service"><option>Smart contract audit</option><option>Protocol security</option><option>Web3 infrastructure</option><option>Cryptographic review</option><option>Help defining the scope</option></select></label><div class="form-row"><label>Chain <span>(optional)</span><input name="chain" placeholder="Ethereum, Solana, or other" maxlength="140"></label><label>Target timeline <span>(optional)</span><input name="timeline" placeholder="Your intended review window" maxlength="140"></label></div><label>Repository or website <span>(optional)</span><input name="repository" type="url" placeholder="https://" maxlength="500"></label><label>What are you building?<textarea name="details" rows="3" placeholder="A brief description and the components to review…" maxlength="4000"></textarea></label><button class="button button-primary form-submit" type="submit">Prepare email enquiry</button><p class="form-note">Review your draft, then send it from your email app.</p></form><section id="enquiry-result" aria-labelledby="enquiry-title" hidden><h2 id="enquiry-title" tabindex="-1">Your enquiry draft</h2><p class="result-copy">Send this to inquire@forthash.com from your email app.</p><label>Your enquiry<textarea id="enquiry-draft" readonly rows="10"></textarea></label><div class="result-actions"><a id="open-enquiry" class="button button-primary" href="mailto:inquire@forthash.com">Open email app</a><button id="copy-enquiry" class="button button-outline" type="button">Copy enquiry</button></div><button id="edit-enquiry" class="text-link" type="button">Edit details</button><p class="copy-status" role="status" aria-live="polite"></p></section></div></div></section>`;
 const privacyPage = `${pageHero('Website privacy','How the enquiry form on this website works.')}<section class="section bone"><div class="wrap privacy-copy"><h2>Enquiry details</h2><p>The form prepares a draft in your browser. It does not submit the contents to a FortHash server. “Open email app” passes the draft to your chosen email application; you decide when to send it.</p><h2>Local preferences</h2><p>This site does not store enquiry details in browser storage. The copy button uses your browser’s clipboard capability only when you select it.</p><h2>External services</h2><p>Typefaces are served directly by this website. Following an external link or sending an email involves the policies of the service you choose. Hosted access is managed by ChatGPT Sites.</p><h2>Questions</h2><p>For questions about an enquiry or this website, email <a href="mailto:inquire@forthash.com">inquire@forthash.com</a>.</p></div></section>`;
+const serviceSeo = {
+  'smart-contract-audits': 'Smart Contract Audit Services',
+  'protocol-security': 'DeFi & Protocol Security Reviews',
+  'web3-infrastructure': 'Web3 Infrastructure & Bridge Security Reviews',
+  'cryptographic-review': 'Cryptographic & Zero-Knowledge Security Reviews'
+};
 const pages = [
   ['/', 'Protocol Security', 'Independent Web3 security for smart contracts, protocols, and the infrastructure behind them.', home, 'home'],
-  ['/services/', 'Services', 'Find the right security review for your Web3 code, architecture, and release.', servicesPage],
-  ...services.map(s=>[`/services/${s.slug}/`,s.name,s.description,servicePage(s)]),
-  ['/work/','Work','Explore the anatomy of a security assessment through an illustrative example.',workPage],
-  ['/work/assessment-example/','Example Assessment','A clearly labeled fictional example showing scope, a finding, and a remediation plan.',reportPage],
-  ['/research/','Research','Practical field notes on audit readiness and protocol testing.',researchPage],
-  ...guides.map(g=>[`/research/${g.slug}/`,g.title,g.summary,guidePage(g)]),
-  ['/about/','About','Independent security thinking for teams building the onchain world.',aboutPage],
-  ['/contact/','Request an Audit','Prepare a security review enquiry to inquire@forthash.com.',contactPage],
+  ['/services/', 'Web3 Security Review Services', 'Smart contract audits, protocol security, Web3 infrastructure, and cryptographic reviews. Find the right security review for your code, architecture, and release.', servicesPage],
+  ...services.map(s=>[`/services/${s.slug}/`,serviceSeo[s.slug] || s.name,`${s.description} ${s.summary}`,servicePage(s)]),
+  ['/work/','Example Security Assessment','Explore the anatomy of a security assessment through an illustrative example: scope, a reproducible finding, and a remediation plan.',workPage],
+  ['/work/assessment-example/','Example Vault Audit Finding','A clearly labeled fictional example showing scope, a finding, and a remediation plan.',reportPage],
+  ['/research/','Web3 Security Research & Guides','Practical field notes on smart contract audit readiness and protocol invariant testing.',researchPage],
+  ...guides.map(g=>[`/research/${g.slug}/`,g.title,`${g.summary} ${g.intro}`,guidePage(g)]),
+  ['/about/','About FortHash, Independent Web3 Security','Independent security thinking for teams building the onchain world. How FortHash scopes, examines, reports, and verifies.',aboutPage],
+  ['/contact/','Request a Smart Contract Audit','Share the code or system in scope. Prepare a security review enquiry to inquire@forthash.com.',contactPage],
   ['/privacy/','Website Privacy','How the FortHash enquiry form and website work.',privacyPage]
 ];
+const lastmodFor = path => path === '/' ? srcDates.home
+  : path.startsWith('/services/') || path.startsWith('/research/') ? newest(srcDates.content, srcDates.pages)
+  : srcDates.pages;
+const guideDates = { published: firstCommitted('src/content.mjs'), modified: srcDates.content };
 for (const [path,title,description,body,cls] of pages) {
   const folder = resolve(dist, `.${path}`);
   await mkdir(folder, {recursive:true});
-  await writeFile(resolve(folder, 'index.html'),path === '/' ? renderHome({origin,services,guides,process:stages,socialProfiles,sampleReport}) : renderInner({path,title,description,origin,services,guides,stages,socialProfiles,sampleReport}));
+  await writeFile(resolve(folder, 'index.html'),path === '/' ? renderHome({origin,services,guides,process:stages,socialProfiles,sampleReport}) : renderInner({path,title,description,origin,services,guides,stages,socialProfiles,sampleReport,dates:guideDates}));
 }
 await cp(resolve(root,'public'),dist,{recursive:true});
 // Fit the visible letters to the container while preserving the brand-pack paths.
@@ -156,6 +176,7 @@ await copyFile(resolve(root,'src/v3/v3.css'),resolve(dist,'v3.css'));
 await copyFile(resolve(root,'src/v3/v3.js'),resolve(dist,'v3.js'));
 await copyFile(resolve(root,'src/v3/transition.js'),resolve(dist,'transition.js'));
 await writeFile(resolve(dist,'example-assessment.txt'),`FORTHASH / FH-SAMPLE-001\nILLUSTRATIVE ASSESSMENT — FICTIONAL CODE AND FINDINGS\n\nSCOPE\nGuardian assignment in a fictional vault.\n\nFH-001: Unrestricted guardian updates\nIllustrative severity: High\nThe example setter accepts a new guardian without authorization. An unprivileged account can assign itself the pause role.\n\nREMEDIATION PLAN\nRestrict assignment to an administrator role. Test authorized updates and unauthorized reverts. Review role administration and revocation.\n\nThis example demonstrates assessment structure and a verification plan. It is not a report on a deployed protocol.\nReference: https://docs.openzeppelin.com/contracts/5.x/access-control\n`);
-await writeFile(resolve(dist,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(([path])=>`<url><loc>${origin}${path}</loc></url>`).join('')}</urlset>`);
-await writeFile(resolve(dist,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
+await writeFile(resolve(dist,'sitemap.xml'),sitemapXml(origin,pages.map(([path])=>({path,lastmod:lastmodFor(path)}))));
+await writeFile(resolve(dist,'robots.txt'),robotsTxt(origin));
+await writeFile(resolve(dist,'llms.txt'),llmsTxt({origin,services,guides}));
 console.log(`Built ${pages.length} FortHash pages.`);
