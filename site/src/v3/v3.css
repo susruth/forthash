@@ -517,3 +517,23 @@ a.tile:hover{border-color:var(--fh-cobalt)}a.tile:hover .tile-go{transform:trans
 .fx-where{display:block;color:var(--fh-mist)!important;margin:0 0 8px!important}
 .fx-what{margin:0;font:600 clamp(18px,1.6vw,22px)/1.25 var(--fh-font-display);letter-spacing:-.015em;color:var(--fh-ink)}
 .ex-card-fx .ex-ref{margin:0;padding:16px clamp(20px,2.4vw,32px);background:var(--fh-paper);border-top:1px solid var(--fh-rule)}
+
+/* ===== Band polish: balanced type, timeline rows, smooth hover ===== */
+.check p{margin:0}
+.band .meth-in{align-items:center}
+.band .meth-head h2{font-size:clamp(36px,4.2vw,64px);line-height:1.02;max-width:11em;margin:0 0 28px}
+.band .meth-head .band-p{margin:0 0 16px;font-size:17px;line-height:1.6;color:var(--fh-frost);max-width:30em}
+.band .band-cta{margin-top:28px}
+.band .mrow{grid-template-columns:minmax(96px,140px) 1fr;align-items:center;gap:24px;padding:26px 0}
+.band .mrow .mono{font:600 clamp(28px,2.8vw,44px)/1 var(--fh-font-display);letter-spacing:-.03em;text-transform:none;color:var(--fh-periwinkle)}
+.band .mrow b{font:500 clamp(18px,1.6vw,24px)/1.25 var(--fh-font-display);letter-spacing:-.01em;color:var(--fh-paper)}
+.band .mrow p{font-size:15px;margin-top:8px}
+/* hover: move the contents, not padding (the reveal transition was overriding it, so it snapped) */
+.mrow:hover{padding-left:0}
+.mrow>*{transition:transform .6s var(--fh-easing),color .4s var(--fh-easing)}
+.mrow:hover>*{transform:translateX(12px)}
+.mrow:hover .mono{color:var(--fh-paper)}
+.fx-list li{transition:none}.fx-list li:hover{padding-left:0}
+.fx-list li>*{transition:transform .6s var(--fh-easing)}.fx-list li:hover>*{transform:translateX(8px)}
+@media(max-width:560px){.band .mrow{grid-template-columns:1fr;gap:8px}}
+@media(prefers-reduced-motion:reduce){.mrow>*,.fx-list li>*{transition:none}}

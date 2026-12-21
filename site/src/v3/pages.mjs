@@ -62,7 +62,7 @@ function exampleDetail(ex) {
   return `<dl class="facts-dl">${ex.facts.map(([l, v, code]) => `<div><dt class="mono">${esc(l)}</dt><dd>${code ? `<code>${esc(v)}</code>` : esc(v)}</dd></div>`).join('')}</dl>`;
 }
 export const exampleSection = (ex, { titleHtml, caption = 'Illustrative' } = {}) => `<section class="sec ex"><div class="wrap ex-in">
-  <div class="rv"><h2 data-par="-.05">${titleHtml || esc(ex.title)}</h2><p class="lede">${esc(ex.intro)}</p><div class="check"><b class="mono">Review check</b><p>${esc(ex.check)}</p></div></div>
+  <div class="rv"><h2 data-par="-.05">${titleHtml || esc(ex.title)}</h2><p class="lede">${esc(ex.intro)}</p><div class="check"><p>${esc(ex.check)}</p></div></div>
   <div class="ex-card rv${ex.kind === 'table' ? ' ex-card-fx' : ''}">${exampleDetail(ex)}<div class="ex-ref"><span class="mono">${esc(caption)}</span><a href="${esc(ex.reference[1])}" target="_blank" rel="noopener noreferrer">${esc(ex.reference[0])} ↗</a></div></div>
 </div></section>`;
 
