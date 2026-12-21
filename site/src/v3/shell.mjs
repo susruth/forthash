@@ -63,7 +63,7 @@ export function doc({ path, title, description, origin, body, socialProfiles, js
 ${seoHead({ origin, path, fullTitle: full, description, type, jsonld, published, modified })}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="/fonts/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/brand/Tokens/forthash.css"><link rel="stylesheet" href="/v3.css?v=49">
+<link rel="stylesheet" href="/brand/Tokens/forthash.css"><link rel="stylesheet" href="/v3.css?v=50">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('fh-pt')){document.documentElement.classList.add('pt-in');sessionStorage.removeItem('fh-pt')}}catch(e){}if(!document.documentElement.classList.contains('pt-in'))document.documentElement.classList.add('intro')</script></head>
 <body class="v3"><div id="pt" aria-hidden="true"><canvas></canvas></div>${header(path)}<main id="main">${body}</main>${footer(socialProfiles)}
 <script src="/vendor/lenis/lenis.min.js"></script><script src="/brand/Imagery/hash-sky.js?v=16"></script><script src="/brand/Imagery/hash-dither.js?v=8"></script><script src="/transition.js?v=43"></script><script src="/v3.js?v=44"></script></body></html>`;

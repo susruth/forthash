@@ -58,12 +58,12 @@ export const serviceCards = (services, cls = '') => `<div class="cards4 ${cls}">
 
 function exampleDetail(ex) {
   if (ex.kind === 'trace') return `<ol class="trace">${ex.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`;
-  if (ex.kind === 'table') return `<table class="deliv"><caption class="mono">${esc(ex.caption)}</caption><thead><tr>${ex.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${ex.rows.map(([a, o]) => `<tr><td>${esc(a)}</td><td>${esc(o)}</td></tr>`).join('')}</tbody></table>`;
+  if (ex.kind === 'table') return `<div class="fx"><div class="fx-head mono"><span>${esc(ex.caption)}</span><span>${ex.head.map(esc).join(' / ')}</span></div><ol class="fx-list">${ex.rows.map(([a, o], i) => `<li><span class="mono fx-n">${n2(i)}</span><div><span class="mono fx-where">${esc(a)}</span><p class="fx-what">${esc(o)}</p></div></li>`).join('')}</ol></div>`;
   return `<dl class="facts-dl">${ex.facts.map(([l, v, code]) => `<div><dt class="mono">${esc(l)}</dt><dd>${code ? `<code>${esc(v)}</code>` : esc(v)}</dd></div>`).join('')}</dl>`;
 }
 export const exampleSection = (ex, { titleHtml, caption = 'Illustrative' } = {}) => `<section class="sec ex"><div class="wrap ex-in">
   <div class="rv"><h2 data-par="-.05">${titleHtml || esc(ex.title)}</h2><p class="lede">${esc(ex.intro)}</p><div class="check"><b class="mono">Review check</b><p>${esc(ex.check)}</p></div></div>
-  <div class="ex-card rv">${exampleDetail(ex)}<div class="ex-ref"><span class="mono">${esc(caption)}</span><a href="${esc(ex.reference[1])}" target="_blank" rel="noopener noreferrer">${esc(ex.reference[0])} ↗</a></div></div>
+  <div class="ex-card rv${ex.kind === 'table' ? ' ex-card-fx' : ''}">${exampleDetail(ex)}<div class="ex-ref"><span class="mono">${esc(caption)}</span><a href="${esc(ex.reference[1])}" target="_blank" rel="noopener noreferrer">${esc(ex.reference[0])} ↗</a></div></div>
 </div></section>`;
 
 const researchCards = guides => `<div class="cards2">${guides.map((g, i) => `<a class="post wide rv" href="/research/${g.slug}/">

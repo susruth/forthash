@@ -500,3 +500,20 @@ a.tile:hover{border-color:var(--fh-cobalt)}a.tile:hover .tile-go{transform:trans
 @media(max-width:900px){.tiles-3{grid-template-columns:1fr}.people,.person{grid-template-columns:1fr}.person-pic{max-width:140px}.lrow{grid-template-columns:40px 1fr}.lrow p{grid-column:2}.ask{grid-template-columns:1fr}.svc-cols.c3{grid-template-columns:1fr}}
 @media(max-width:700px){.nums-in{grid-template-columns:1fr}.num+.num{border-left:0;border-top:1px solid var(--fh-rule);padding-left:0}}
 @media(max-width:560px){.cards5,.tiles-4,.tiles-5{grid-template-columns:1fr}}
+
+/* ===== Example block polish: tighter heading, findings card ===== */
+.ex h2{font-size:clamp(32px,3.6vw,54px);line-height:1.02;max-width:12em}
+.ex .lede{margin-top:28px;max-width:28em}
+.ex .check{margin-top:36px}
+.ex-in{align-items:center}
+.ex-card-fx{padding:0;border-color:var(--fh-rule);box-shadow:0 1px 0 var(--fh-rule),0 24px 48px -32px rgba(31,59,214,.35)}
+.fx-head{display:flex;justify-content:space-between;gap:16px;background:var(--fh-cobalt);color:var(--fh-paper)!important;padding:16px clamp(20px,2.4vw,32px);margin:0!important}
+.fx-head span:last-child{color:var(--fh-frost);opacity:.8}
+.fx-list{list-style:none;margin:0;padding:0 clamp(20px,2.4vw,32px)}
+.fx-list li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;padding:22px 0;border-bottom:1px solid var(--fh-rule);transition:padding-left .4s var(--fh-easing)}
+.fx-list li:last-child{border-bottom:0}
+.fx-list li:hover{padding-left:8px}
+.fx-n{color:var(--fh-cobalt)!important;margin:3px 0 0!important}
+.fx-where{display:block;color:var(--fh-mist)!important;margin:0 0 8px!important}
+.fx-what{margin:0;font:600 clamp(18px,1.6vw,22px)/1.25 var(--fh-font-display);letter-spacing:-.015em;color:var(--fh-ink)}
+.ex-card-fx .ex-ref{margin:0;padding:16px clamp(20px,2.4vw,32px);background:var(--fh-paper);border-top:1px solid var(--fh-rule)}
