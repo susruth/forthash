@@ -465,7 +465,8 @@ a.tile:hover{border-color:var(--fh-cobalt)}a.tile:hover .tile-go{transform:trans
 .tiles-lg .tile h3{font-size:clamp(25px,2.4vw,36px)}
 .offices .tile h3{margin-top:44px}
 .caption{color:var(--fh-mist);font-size:14px;margin-top:20px}
-.cards5{grid-template-columns:repeat(5,1fr);gap:16px}
+.cards5{grid-template-columns:repeat(6,1fr)}
+.cards5>.post{grid-column:span 2}.cards5>.post:nth-child(n+4){grid-column:span 3}
 .band .meth-head .mono{color:var(--fh-frost);margin-bottom:24px}
 .band h2{font-size:clamp(40px,5.2vw,84px)}
 .band-p{color:var(--fh-frost);font-size:17px;line-height:1.55;max-width:32em;margin-top:24px}
@@ -495,7 +496,7 @@ a.tile:hover{border-color:var(--fh-cobalt)}a.tile:hover .tile-go{transform:trans
 .person{display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:start;background:#fff;border:1px solid var(--fh-rule);padding:20px}
 .person-pic{aspect-ratio:1;background:var(--fh-frost);display:grid;place-items:center}.person-pic span{font:600 36px var(--fh-font-display);color:var(--fh-cobalt)}
 .person h3{font-size:clamp(24px,2.2vw,32px);color:var(--fh-ink);margin:6px 0 12px}.person p{color:var(--fh-mist);margin:0}
-@media(max-width:1100px){.cards5{grid-template-columns:repeat(2,1fr)}.tiles-4,.tiles-5{grid-template-columns:repeat(2,1fr)}.svc-cols.c3{grid-template-columns:1fr 1fr}}
+@media(max-width:1100px){.cards5{grid-template-columns:repeat(2,1fr)}.cards5>.post,.cards5>.post:nth-child(n+4){grid-column:auto}.cards5>.post:last-child{grid-column:1/-1}.tiles-4,.tiles-5{grid-template-columns:repeat(2,1fr)}.svc-cols.c3{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.tiles-3{grid-template-columns:1fr}.people,.person{grid-template-columns:1fr}.person-pic{max-width:140px}.lrow{grid-template-columns:40px 1fr}.lrow p{grid-column:2}.ask{grid-template-columns:1fr}.svc-cols.c3{grid-template-columns:1fr}}
 @media(max-width:700px){.nums-in{grid-template-columns:1fr}.num+.num{border-left:0;border-top:1px solid var(--fh-rule);padding-left:0}}
 @media(max-width:560px){.cards5,.tiles-4,.tiles-5{grid-template-columns:1fr}}
