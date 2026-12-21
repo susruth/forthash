@@ -237,7 +237,7 @@ function approach_() {
       ['Release reviews', 'Teams shipping often', 'A review before each major release, scoped as the system changes'],
       ['Ongoing programme', 'Institutions with many systems', 'A rolling plan of reviews and retests across the year']
     ])}</div></section>`
-    + `<section class="sec sev" id="severity"><div class="wrap">${head('How we rate <em>what we find.</em>')}${table(['Severity', 'Meaning'], [
+    + `<section class="sec sevsec" id="severity"><div class="wrap">${head('How we rate <em>what we find.</em>')}${table(['Severity', 'Meaning'], [
       ['Critical', 'Direct loss of funds, keys or data with no special access'],
       ['High', 'Loss is possible under realistic conditions'],
       ['Medium', 'Weakens a control or needs an unlikely precondition'],

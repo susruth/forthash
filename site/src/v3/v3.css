@@ -537,3 +537,16 @@ a.tile:hover{border-color:var(--fh-cobalt)}a.tile:hover .tile-go{transform:trans
 .fx-list li>*{transition:transform .6s var(--fh-easing)}.fx-list li:hover>*{transform:translateX(8px)}
 @media(max-width:560px){.band .mrow{grid-template-columns:1fr;gap:8px}}
 @media(prefers-reduced-motion:reduce){.mrow>*,.fx-list li>*{transition:none}}
+
+/* ===== Severity table (Approach) ===== */
+.sevsec .tbl{min-width:0}
+.sevsec .tbl tbody th{width:28%;color:var(--fh-ink)}
+.sevsec .tbl tbody th::before{content:"";display:inline-block;width:10px;height:10px;margin-right:14px;vertical-align:.08em;background:var(--fh-cobalt)}
+.sevsec .tbl tbody tr:nth-child(1) th::before{background:#D92D20}
+.sevsec .tbl tbody tr:nth-child(2) th::before{background:#F04E1C;opacity:.85}
+.sevsec .tbl tbody tr:nth-child(3) th::before{background:#E5A50A}
+.sevsec .tbl tbody tr:nth-child(4) th::before{background:var(--fh-mist)}
+.sevsec .tbl td{font-size:17px}
+.tbl tbody tr{transition:background .4s var(--fh-easing)}.tbl tbody tr:hover{background:#fff}
+/* keep a gap whenever a cobalt band is followed by the cobalt sample card */
+.band+.sample,.creed+.sample{padding-top:clamp(88px,11vw,168px)!important}
